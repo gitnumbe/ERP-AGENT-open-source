@@ -11,9 +11,12 @@ from typing import Any, List, Optional, Tuple
 
 from .chunker import StructureAwareChunker
 from .config import DEFAULT_RAG_CONFIG, RAGConfig
+from .contextualizer import enrich_chunks_with_context, extract_document_context
 from .embeddings import EmbeddingProvider, build_embedding_provider
 from .loaders import is_supported_filename, load_document_bytes
 from .models import ChunkRecord, DocumentRecord, IngestResult, SearchHit
+from .query_planner import QueryDecomposer, build_query_decomposer
+from .reranker import RerankerProvider, build_reranker_provider
 from .retriever import HybridRetriever
 from .store import BaseRAGStore, InMemoryRAGStore, MongoRAGStore
 
@@ -41,16 +44,26 @@ class RAGService:
         config: Optional[RAGConfig] = None,
         store: Optional[BaseRAGStore] = None,
         embedder: Optional[EmbeddingProvider] = None,
+        reranker: Optional[RerankerProvider] = None,
+        query_decomposer: Optional[QueryDecomposer] = None,
     ):
         self.config = config or DEFAULT_RAG_CONFIG
         self.store = store or self._build_default_store(self.config)
         self.embedder = embedder or build_embedding_provider(self.config)
+        self.reranker = reranker or build_reranker_provider(self.config)
+        self.query_decomposer = query_decomposer or build_query_decomposer(self.config)
         self.chunker = StructureAwareChunker(
             chunk_size=self.config.chunk_size,
             chunk_overlap=self.config.chunk_overlap,
             min_chunk_size=self.config.min_chunk_size,
         )
-        self.retriever = HybridRetriever(self.store, self.embedder, self.config)
+        self.retriever = HybridRetriever(
+            self.store,
+            self.embedder,
+            self.config,
+            reranker=self.reranker,
+            decomposer=self.query_decomposer,
+        )
         self._upload_dir = Path(self.config.upload_dir)
 
     @staticmethod
@@ -130,6 +143,19 @@ class RAGService:
         if not chunks:
             raise ValueError(f"文件 '{filename}' 切分结果为空")
 
+        doc_meta: dict[str, Any] = {}
+        if self.config.contextual_retrieval_enabled:
+            doc_ctx = extract_document_context(
+                filename=Path(filename).name,
+                category=norm_category,
+                description=(description or "").strip(),
+                sections=sections,
+            )
+            enrich_chunks_with_context(chunks, doc_ctx)
+            doc_meta["doc_status"] = doc_ctx.doc_status
+            doc_meta["doc_title"] = doc_ctx.title
+            doc_meta["contextual_enriched"] = True
+
         embedding_mode = "bm25"
         if self.embedder.is_available:
             texts = [c.searchable_text() for c in chunks]
@@ -162,6 +188,7 @@ class RAGService:
             stored_path=stored_path,
             created_at=existing.created_at if existing else now,
             updated_at=now,
+            metadata=doc_meta,
         )
         self.store.save_document_and_chunks(doc, chunks)
         status = "replaced" if existing else "created"
@@ -272,6 +299,8 @@ class RAGService:
             "store_backend": self.store.backend_name,
             "embedding_provider": self.embedder.mode,
             "embedding_model": self.embedder.model_name,
+            "rerank_provider": self.reranker.mode,
+            "rerank_model": self.reranker.model_name,
             "document_count": len(docs),
             "chunk_count": total_chunks,
             "categories": categories,

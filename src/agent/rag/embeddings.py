@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 import math
 import threading
+import time
 from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import List, Optional, Sequence
@@ -175,13 +176,20 @@ class OpenAICompatEmbeddingProvider(EmbeddingProvider):
             headers["Authorization"] = f"Bearer {self.api_key}"
 
         payload = {"model": self.model_name, "input": list(batch)}
-        with httpx.Client(timeout=self.timeout) as client:
-            resp = client.post(url, headers=headers, json=payload)
-            resp.raise_for_status()
-            body = resp.json()
-
-        data = sorted(body.get("data", []), key=lambda item: item.get("index", 0))
-        return [_l2_normalize(item["embedding"]) for item in data]
+        last_exc: Optional[Exception] = None
+        for attempt in range(3):
+            try:
+                with httpx.Client(timeout=self.timeout) as client:
+                    resp = client.post(url, headers=headers, json=payload)
+                    resp.raise_for_status()
+                    body = resp.json()
+                data = sorted(body.get("data", []), key=lambda item: item.get("index", 0))
+                return [_l2_normalize(item["embedding"]) for item in data]
+            except Exception as exc:
+                last_exc = exc
+                if attempt < 2:
+                    time.sleep(0.5 * (attempt + 1))
+        raise last_exc  # type: ignore[misc]
 
     def embed_documents(self, texts: Sequence[str]) -> List[List[float]]:
         if not texts or not self.is_available:

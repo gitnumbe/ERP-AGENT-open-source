@@ -62,6 +62,33 @@ class RAGConfig:
     min_vector_similarity: float = 0.25
     min_bm25_score: float = 0.05
 
+    # 两阶段精排（Cross-Encoder Reranker）与置信度拒答门槛
+    # none（默认保持离线兼容）| openai_compat | local
+    rerank_provider: str = "none"
+    rerank_model: str = "BAAI/bge-reranker-v2-m3"
+    rerank_api_base: str = ""
+    rerank_api_key: str = ""
+    rerank_timeout: float = 30.0
+    rerank_candidate_k: int = 20
+    min_rerank_score: float = 0.0
+
+    # v2 Contextual Retrieval（入库上下文增强切片 + 文档生命周期权威度感知）
+    contextual_retrieval_enabled: bool = False
+    contextual_authority_boost: bool = False
+    # Dual-View 解耦：Stage-1 粗排用带上下文前缀的 searchable_text，Stage-2 精排用干净 rerank_text
+    dual_view_rerank: bool = True
+
+    # v4 嵌入式倒排 + 连续向量矩阵索引（默认开启，可关闭用于压测对比旧版全量暴力扫描）
+    use_indexed_search: bool = True
+
+    # v3 Agentic Multi-Hop Query 拆解（none | heuristic | llm）
+    query_decompose_mode: str = "none"
+    query_decompose_max_sub: int = 3
+    query_decompose_model: str = "Qwen/Qwen2.5-7B-Instruct"
+    query_decompose_api_base: str = ""
+    query_decompose_api_key: str = ""
+    query_decompose_timeout: float = 10.0
+
     # 存储配置（复用现有 MongoDB）
     mongodb_uri: str = "mongodb://localhost:27017"
     mongodb_db_name: str = "erp_agent"
@@ -92,6 +119,23 @@ class RAGConfig:
             rrf_k=max(1, _env_int("RAG_RRF_K", 60)),
             min_vector_similarity=_env_float("RAG_MIN_VECTOR_SIMILARITY", 0.25),
             min_bm25_score=_env_float("RAG_MIN_BM25_SCORE", 0.05),
+            rerank_provider=_env_str("RAG_RERANK_PROVIDER", "none").lower(),
+            rerank_model=_env_str("RAG_RERANK_MODEL", "BAAI/bge-reranker-v2-m3"),
+            rerank_api_base=_env_str("RAG_RERANK_API_BASE", ""),
+            rerank_api_key=_env_str("RAG_RERANK_API_KEY", ""),
+            rerank_timeout=_env_float("RAG_RERANK_TIMEOUT", 30.0),
+            rerank_candidate_k=max(1, _env_int("RAG_RERANK_CANDIDATE_K", 20)),
+            min_rerank_score=_env_float("RAG_MIN_RERANK_SCORE", 0.0),
+            contextual_retrieval_enabled=_env_bool("RAG_CONTEXTUAL_ENABLED", False),
+            contextual_authority_boost=_env_bool("RAG_CONTEXTUAL_AUTHORITY_BOOST", False),
+            dual_view_rerank=_env_bool("RAG_DUAL_VIEW_RERANK", True),
+            use_indexed_search=_env_bool("RAG_USE_INDEXED_SEARCH", True),
+            query_decompose_mode=_env_str("RAG_QUERY_DECOMPOSE_MODE", "none").lower(),
+            query_decompose_max_sub=max(2, _env_int("RAG_QUERY_DECOMPOSE_MAX_SUB", 3)),
+            query_decompose_model=_env_str("RAG_QUERY_DECOMPOSE_MODEL", "Qwen/Qwen2.5-7B-Instruct"),
+            query_decompose_api_base=_env_str("RAG_QUERY_DECOMPOSE_API_BASE", ""),
+            query_decompose_api_key=_env_str("RAG_QUERY_DECOMPOSE_API_KEY", ""),
+            query_decompose_timeout=_env_float("RAG_QUERY_DECOMPOSE_TIMEOUT", 10.0),
             mongodb_uri=_env_str("MONGODB_URI", "mongodb://localhost:27017"),
             mongodb_db_name=_env_str("MONGODB_DB_NAME", "erp_agent"),
             docs_collection=_env_str("RAG_DOCS_COLLECTION", "rag_documents"),

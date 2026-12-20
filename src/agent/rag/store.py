@@ -27,6 +27,11 @@ class BaseRAGStore(ABC):
 
     backend_name: str = "base"
 
+    @property
+    def revision(self) -> int:
+        """语料版本号：写入或删除文档时自增，用于内存索引 O(1) 脏检查。"""
+        return 0
+
     @abstractmethod
     def get_document(self, doc_id: str) -> Optional[DocumentRecord]:
         ...
@@ -90,6 +95,11 @@ class InMemoryRAGStore(BaseRAGStore):
     def __init__(self) -> None:
         self._docs: dict[str, DocumentRecord] = {}
         self._chunks: dict[str, list[ChunkRecord]] = {}
+        self._revision: int = 1
+
+    @property
+    def revision(self) -> int:
+        return self._revision
 
     def get_document(self, doc_id: str) -> Optional[DocumentRecord]:
         return self._docs.get(doc_id)
@@ -124,11 +134,14 @@ class InMemoryRAGStore(BaseRAGStore):
     ) -> None:
         self._docs[document.doc_id] = document
         self._chunks[document.doc_id] = sorted(list(chunks), key=lambda c: c.chunk_index)
+        self._revision += 1
 
     def delete_document(self, doc_id: str) -> bool:
         existed = doc_id in self._docs
         self._docs.pop(doc_id, None)
         self._chunks.pop(doc_id, None)
+        if existed:
+            self._revision += 1
         return existed
 
     def get_chunks_by_doc(self, doc_id: str) -> List[ChunkRecord]:
@@ -193,7 +206,12 @@ class MongoRAGStore(BaseRAGStore):
         self._chunks.create_index("chunk_id", unique=True)
         self._chunks.create_index([("doc_id", 1), ("chunk_index", 1)])
         self._chunks.create_index([("scope", 1), ("category", 1)])
+        self._revision: int = 1
         logger.info("MongoRAGStore initialized: %s.(%s, %s)", db_name, docs_collection, chunks_collection)
+
+    @property
+    def revision(self) -> int:
+        return self._revision
 
     @staticmethod
     def _build_scope_filter(user_id: Optional[str], include_shared: bool) -> dict:
@@ -238,10 +256,13 @@ class MongoRAGStore(BaseRAGStore):
         self._chunks.delete_many({"doc_id": document.doc_id})
         if chunks:
             self._chunks.insert_many([c.to_dict(include_embedding=True) for c in chunks])
+        self._revision += 1
 
     def delete_document(self, doc_id: str) -> bool:
         res = self._docs.delete_one({"doc_id": doc_id})
         self._chunks.delete_many({"doc_id": doc_id})
+        if res.deleted_count > 0:
+            self._revision += 1
         return res.deleted_count > 0
 
     def get_chunks_by_doc(self, doc_id: str) -> List[ChunkRecord]:

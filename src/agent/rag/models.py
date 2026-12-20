@@ -72,10 +72,25 @@ class ChunkRecord:
     owner_id: str = "default_user"
     char_count: int = 0
     embedding: Optional[list[float]] = None
+    context_prefix: str = ""
     metadata: dict[str, Any] = field(default_factory=dict)
 
     def searchable_text(self) -> str:
-        """拼接标题与正文，用于向量化与 BM25 索引。"""
+        """Stage-1 粗排索引视图：拼接文档级上下文前缀、标题与正文，避免孤立切片漏召回。"""
+        parts = []
+        if self.context_prefix:
+            parts.append(self.context_prefix)
+        if self.filename:
+            parts.append(self.filename)
+        if self.section_path:
+            parts.append(self.section_path)
+        parts.append(self.content)
+        return "\n".join(parts)
+
+    def rerank_text(self) -> str:
+        """Stage-2 精排阅读视图（Dual-View 解耦）：仅保留文件名、章节标题与干净正文，
+        剥离冗长文档行政前缀，避免 Cross-Encoder 对极口语短查询的正文注意力被稀释。
+        """
         parts = []
         if self.filename:
             parts.append(self.filename)
@@ -105,6 +120,7 @@ class SearchHit:
     rank: int
     vector_score: Optional[float] = None
     bm25_score: Optional[float] = None
+    rerank_score: Optional[float] = None
     citation: str = ""
 
     def format_citation(self) -> str:

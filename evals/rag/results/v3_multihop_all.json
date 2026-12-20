@@ -1,0 +1,1693 @@
+{
+  "label": "v3_full_agentic_rag",
+  "split": "all",
+  "requested_mode": "openai_compat",
+  "actual_mode": "hybrid+rerank",
+  "embedding_model": "BAAI/bge-m3",
+  "rerank_mode": "openai_compat",
+  "rerank_model": "BAAI/bge-reranker-v2-m3",
+  "rerank_candidate_k": 20,
+  "min_rerank_score": 0.08,
+  "contextual": true,
+  "authority_boost": true,
+  "decompose_mode": "heuristic",
+  "chunk_size": 600,
+  "chunk_overlap": 100,
+  "top_k": 5,
+  "corpus_docs": 14,
+  "corpus_chunks": 74,
+  "total_queries": 44,
+  "standard_retrieval_overall": {
+    "queries": 28,
+    "recall@1": 0.9286,
+    "recall@3": 0.9643,
+    "recall@5": 0.9643,
+    "mrr": 0.9464
+  },
+  "by_category": {
+    "single_hop_spec": {
+      "queries": 8,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    "paraphrase_gap": {
+      "queries": 10,
+      "recall@1": 0.8,
+      "recall@3": 0.9,
+      "recall@5": 0.9,
+      "mrr": 0.85
+    },
+    "disambiguation": {
+      "queries": 10,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "distractor_top1_rate": 0.0
+    },
+    "multi_hop": {
+      "queries": 10,
+      "full_coverage@5": 1.0,
+      "avg_evidence_recall@5": 1.0
+    },
+    "unanswerable": {
+      "queries": 6,
+      "false_positive_rate": 0.0,
+      "clean_reject_rate": 1.0
+    }
+  },
+  "avg_latency_ms": 5021.66,
+  "p95_latency_ms": 28869.43,
+  "details": [
+    {
+      "id": "SH-01",
+      "split": "dev",
+      "category": "single_hop_spec",
+      "query": "BC-400-CNC 制动卡钳的极限爆破压力和盐雾测试要求是多少？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "qc_spec_braking_system.md",
+        "keywords": [
+          "35.0 MPa",
+          "96 小时"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "qc_spec_braking_system.md",
+          "section": "摩托车制动系统关键零部件技术规格书与质检验收规范（2026 版） > 二、对向四活塞锻造制动卡钳规范（BC-400-CNC）",
+          "score": 0.998816,
+          "bm25": 86.2988,
+          "vec": 0.744,
+          "rerank": 0.998816
+        }
+      ],
+      "latency_ms": 216.86
+    },
+    {
+      "id": "SH-02",
+      "split": "dev",
+      "category": "single_hop_spec",
+      "query": "ECU-250-EFI 电喷控制器休眠时的静态暗电流上限是多少？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "qc_spec_electrical_and_efi.md",
+        "keywords": [
+          "1.5 mA"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "qc_spec_electrical_and_efi.md",
+          "section": "摩托车电喷电控与照明电源系统技术规格书（2026 版） > 一、单缸/双缸电喷控制器技术规范（ECU-250-EFI）",
+          "score": 0.983306,
+          "bm25": 61.0517,
+          "vec": 0.7003,
+          "rerank": 0.983306
+        },
+        {
+          "rank": 2,
+          "filename": "archive_scar_and_audit_cases_2025.md",
+          "section": "2025 年度采购品质异常（SCAR）、逾期违约与供应商审计复盘案例集（历史档案） > 案例四：2025 年 8 月电喷与锂电瓶批次存储与暗电流排查",
+          "score": 0.621981,
+          "bm25": 45.5989,
+          "vec": 0.5334,
+          "rerank": 0.621981
+        }
+      ],
+      "latency_ms": 20.17
+    },
+    {
+      "id": "SH-03",
+      "split": "test",
+      "category": "single_hop_spec",
+      "query": "BD-320-FLT 浮动制动盘的热处理硬度和端面跳动上限是多少？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "qc_spec_braking_system.md",
+        "keywords": [
+          "HRC 34 - 38",
+          "0.08 mm"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "qc_spec_braking_system.md",
+          "section": "摩托车制动系统关键零部件技术规格书与质检验收规范（2026 版） > 三、浮动式不锈钢制动盘技术规范（BD-320-FLT）",
+          "score": 0.996479,
+          "bm25": 91.9262,
+          "vec": 0.7976,
+          "rerank": 0.996479
+        },
+        {
+          "rank": 2,
+          "filename": "qc_spec_frame_tires_and_body.md",
+          "section": "摩托车车架焊接件、真空轮胎与塑料覆盖件技术规格书（2026 版） > 二、真空子午线轮胎与铝合金轮毂（TIR-150-R17 / WHL-17-ALU）",
+          "score": 0.57465,
+          "bm25": 42.6389,
+          "vec": 0.5245,
+          "rerank": 0.57465
+        }
+      ],
+      "latency_ms": 20.54
+    },
+    {
+      "id": "SH-04",
+      "split": "test",
+      "category": "single_hop_spec",
+      "query": "SP-45T-CRMO 后链轮采用什么钢材，齿面表面硬度要求是多少？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "qc_spec_drivetrain_and_chassis.md",
+        "keywords": [
+          "20CrMnTi",
+          "HRC 58 - 62"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "qc_spec_drivetrain_and_chassis.md",
+          "section": "摩托车传动系统与底盘行走件技术规格书与验收规范（2026 版） > 二、高强度铬钼钢后链轮规范（SP-45T-CRMO）",
+          "score": 0.99965,
+          "bm25": 76.7298,
+          "vec": 0.7719,
+          "rerank": 0.99965
+        },
+        {
+          "rank": 2,
+          "filename": "qc_spec_drivetrain_and_chassis.md",
+          "section": "摩托车传动系统与底盘行走件技术规格书与验收规范（2026 版） > 四、高速轮毂深沟球轴承规范（BR-6204-2RS）",
+          "score": 0.124243,
+          "bm25": 15.8177,
+          "vec": 0.5163,
+          "rerank": 0.124243
+        },
+        {
+          "rank": 3,
+          "filename": "qc_spec_drivetrain_and_chassis.md",
+          "section": "摩托车传动系统与底盘行走件技术规格书与验收规范（2026 版） > 三、倒置液压前减震器总成规范（FK-41-USD）",
+          "score": 0.106424,
+          "bm25": 18.0661,
+          "vec": 0.5314,
+          "rerank": 0.106424
+        }
+      ],
+      "latency_ms": 19.59
+    },
+    {
+      "id": "SH-05",
+      "split": "test",
+      "category": "single_hop_spec",
+      "query": "FK-41-USD 倒置前减震器内管镀硬铬厚度和耐久往复测试次数要求？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "qc_spec_drivetrain_and_chassis.md",
+        "keywords": [
+          "25 μm",
+          "50 万次"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "qc_spec_drivetrain_and_chassis.md",
+          "section": "摩托车传动系统与底盘行走件技术规格书与验收规范（2026 版） > 三、倒置液压前减震器总成规范（FK-41-USD）",
+          "score": 0.998423,
+          "bm25": 98.7866,
+          "vec": 0.7242,
+          "rerank": 0.998423
+        },
+        {
+          "rank": 2,
+          "filename": "archive_scar_and_audit_cases_2025.md",
+          "section": "2025 年度采购品质异常（SCAR）、逾期违约与供应商审计复盘案例集（历史档案） > 案例六：2025 年 11 月前大灯起雾与减震器油封渗油售后复盘",
+          "score": 0.23943,
+          "bm25": 50.8223,
+          "vec": 0.5055,
+          "rerank": 0.23943
+        },
+        {
+          "rank": 3,
+          "filename": "qc_spec_drivetrain_and_chassis.md",
+          "section": "摩托车传动系统与底盘行走件技术规格书与验收规范（2026 版） > 二、高强度铬钼钢后链轮规范（SP-45T-CRMO）",
+          "score": 0.117562,
+          "bm25": 34.2795,
+          "vec": 0.557,
+          "rerank": 0.117562
+        }
+      ],
+      "latency_ms": 19.84
+    },
+    {
+      "id": "SH-06",
+      "split": "test",
+      "category": "single_hop_spec",
+      "query": "BR-6204-2RS 轮毂轴承要求什么径向游隙和静音振动等级？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "qc_spec_drivetrain_and_chassis.md",
+        "keywords": [
+          "C3",
+          "Z3V3"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "qc_spec_drivetrain_and_chassis.md",
+          "section": "摩托车传动系统与底盘行走件技术规格书与验收规范（2026 版） > 四、高速轮毂深沟球轴承规范（BR-6204-2RS）",
+          "score": 0.998379,
+          "bm25": 99.8286,
+          "vec": 0.7137,
+          "rerank": 0.998379
+        }
+      ],
+      "latency_ms": 19.57
+    },
+    {
+      "id": "SH-07",
+      "split": "test",
+      "category": "single_hop_spec",
+      "query": "BAT-12V-9AH 磷酸铁锂电池在零下 18 度的冷启动电流 CCA 和过充保护阈值是多少？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "qc_spec_electrical_and_efi.md",
+        "keywords": [
+          "180 A",
+          "14.6V"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "qc_spec_electrical_and_efi.md",
+          "section": "摩托车电喷电控与照明电源系统技术规格书（2026 版） > 二、磷酸铁锂摩托车启动电池规范（BAT-12V-9AH）",
+          "score": 0.998598,
+          "bm25": 135.0845,
+          "vec": 0.7228,
+          "rerank": 0.998598
+        },
+        {
+          "rank": 2,
+          "filename": "qc_spec_electrical_and_efi.md",
+          "section": "摩托车电喷电控与照明电源系统技术规格书（2026 版） > 一、单缸/双缸电喷控制器技术规范（ECU-250-EFI）",
+          "score": 0.154408,
+          "bm25": 46.0161,
+          "vec": 0.5193,
+          "rerank": 0.154408
+        }
+      ],
+      "latency_ms": 19.73
+    },
+    {
+      "id": "SH-08",
+      "split": "test",
+      "category": "single_hop_spec",
+      "query": "HL-LED-65W 前大灯远光中心发光强度底线和冷热冲击循环次数是多少？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "qc_spec_electrical_and_efi.md",
+        "keywords": [
+          "35,000 cd",
+          "20 个循环"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "qc_spec_electrical_and_efi.md",
+          "section": "摩托车电喷电控与照明电源系统技术规格书（2026 版） > 三、全 LED 透镜前大灯总成规范（HL-LED-65W）",
+          "score": 0.993189,
+          "bm25": 100.9499,
+          "vec": 0.672,
+          "rerank": 0.993189
+        }
+      ],
+      "latency_ms": 19.81
+    },
+    {
+      "id": "PG-01",
+      "split": "dev",
+      "category": "paraphrase_gap",
+      "query": "供应商私下给采购员塞回扣被抓到，按公司规矩怎么罚钱？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "sop_iqc_scar_and_tooling.md",
+        "keywords": [
+          "10 倍",
+          "20%"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "section": "品质异常处置（IQC/SCAR/MRB）、定制模具开发与供应商绩效管理 SOP（2026 版） > 四、供应商季度绩效打分模型与反商业贿赂红线",
+          "score": 0.724154,
+          "bm25": 25.3906,
+          "vec": 0.5626,
+          "rerank": 0.724154
+        }
+      ],
+      "latency_ms": 20.37
+    },
+    {
+      "id": "PG-02",
+      "split": "dev",
+      "category": "paraphrase_gap",
+      "query": "车子停在车库里放两周就打不着火亏电，电控盒子这块的待机耗电底线怎么定的？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "qc_spec_electrical_and_efi.md",
+        "keywords": [
+          "1.5 mA"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "qc_spec_electrical_and_efi.md",
+          "section": "摩托车电喷电控与照明电源系统技术规格书（2026 版） > 一、单缸/双缸电喷控制器技术规范（ECU-250-EFI）",
+          "score": 0.482441,
+          "bm25": 36.1413,
+          "vec": 0.5293,
+          "rerank": 0.482441
+        },
+        {
+          "rank": 2,
+          "filename": "archive_scar_and_audit_cases_2025.md",
+          "section": "2025 年度采购品质异常（SCAR）、逾期违约与供应商审计复盘案例集（历史档案） > 案例四：2025 年 8 月电喷与锂电瓶批次存储与暗电流排查",
+          "score": 0.288817,
+          "bm25": 22.3386,
+          "vec": 0.5224,
+          "rerank": 0.288817
+        }
+      ],
+      "latency_ms": 19.76
+    },
+    {
+      "id": "PG-03",
+      "split": "dev",
+      "category": "paraphrase_gap",
+      "query": "如果是供应商自己做坏了模具、连续试打三次都做不出合格样品，重新改模的钱谁掏？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "sop_iqc_scar_and_tooling.md",
+        "keywords": [
+          "供应商自行承担"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "section": "品质异常处置（IQC/SCAR/MRB）、定制模具开发与供应商绩效管理 SOP（2026 版） > 三、定制件与专属模具开发验收 SOP（开模费、试模与所有权）",
+          "score": 0.870376,
+          "bm25": 40.5346,
+          "vec": 0.6519,
+          "rerank": 0.870376
+        },
+        {
+          "rank": 2,
+          "filename": "archive_scar_and_audit_cases_2025.md",
+          "section": "2025 年度采购品质异常（SCAR）、逾期违约与供应商审计复盘案例集（历史档案） > 案例三：2025 年 7 月压铸铝合金定制模具 T1 试模延期纠纷",
+          "score": 0.599377,
+          "bm25": 39.3388,
+          "vec": 0.6144,
+          "rerank": 0.599377
+        },
+        {
+          "rank": 3,
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "section": "品质异常处置（IQC/SCAR/MRB）、定制模具开发与供应商绩效管理 SOP（2026 版） > 三、定制件与专属模具开发验收 SOP（开模费、试模与所有权）",
+          "score": 0.566898,
+          "bm25": 27.8672,
+          "vec": 0.6669,
+          "rerank": 0.566898
+        }
+      ],
+      "latency_ms": 20.08
+    },
+    {
+      "id": "PG-04",
+      "split": "test",
+      "category": "paraphrase_gap",
+      "query": "供应商如果拿着我们出钱开的专属模具偷偷做副厂件往外卖，怎么向他索赔？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "sop_iqc_scar_and_tooling.md",
+        "keywords": [
+          "5 倍"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "section": "品质异常处置（IQC/SCAR/MRB）、定制模具开发与供应商绩效管理 SOP（2026 版） > 三、定制件与专属模具开发验收 SOP（开模费、试模与所有权）",
+          "score": 0.726472,
+          "bm25": 34.6055,
+          "vec": 0.6264,
+          "rerank": 0.726472
+        },
+        {
+          "rank": 2,
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "section": "品质异常处置（IQC/SCAR/MRB）、定制模具开发与供应商绩效管理 SOP（2026 版） > 四、供应商季度绩效打分模型与反商业贿赂红线",
+          "score": 0.274926,
+          "bm25": 20.9413,
+          "vec": 0.5303,
+          "rerank": 0.274926
+        },
+        {
+          "rank": 3,
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "section": "品质异常处置（IQC/SCAR/MRB）、定制模具开发与供应商绩效管理 SOP（2026 版） > 三、定制件与专属模具开发验收 SOP（开模费、试模与所有权）",
+          "score": 0.132406,
+          "bm25": 28.7326,
+          "vec": 0.6064,
+          "rerank": 0.132406
+        }
+      ],
+      "latency_ms": 21.75
+    },
+    {
+      "id": "PG-05",
+      "split": "test",
+      "category": "paraphrase_gap",
+      "query": "铝锭和钢材涨价太猛了，大客户战略供货商涨多少才能坐下来重谈单价？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "supplier_contract_tier_a.md",
+        "keywords": [
+          "±8%",
+          "30 个自然日"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "supplier_contract_tier_a.md",
+          "section": "A 级战略核心供应商年度框架采购合同（2026 标准版） > 二、结算账期、年度返利与原材料价格联动",
+          "score": 0.182438,
+          "bm25": 27.0474,
+          "vec": 0.5975,
+          "rerank": 0.182438
+        }
+      ],
+      "latency_ms": 21.94
+    },
+    {
+      "id": "PG-06",
+      "split": "test",
+      "category": "paraphrase_gap",
+      "query": "高速急刹的时候怕车把发抖，刹车盘出厂前动平衡和平面摆动怎么卡控的？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "qc_spec_braking_system.md",
+        "keywords": [
+          "0.08 mm",
+          "15 g·cm"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "qc_spec_braking_system.md",
+          "section": "摩托车制动系统关键零部件技术规格书与质检验收规范（2026 版） > 三、浮动式不锈钢制动盘技术规范（BD-320-FLT）",
+          "score": 0.160227,
+          "bm25": 38.8979,
+          "vec": 0.5996,
+          "rerank": 0.160227
+        }
+      ],
+      "latency_ms": 20.16
+    },
+    {
+      "id": "PG-07",
+      "split": "test",
+      "category": "paraphrase_gap",
+      "query": "有一批塑料壳子稍微有点不起眼的小划痕但急着装车，想走特批放行的话要扣多少钱、找谁签字？",
+      "passed": false,
+      "rank": null,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "sop_iqc_scar_and_tooling.md",
+        "keywords": [
+          "5% - 10%",
+          "MRB"
+        ]
+      },
+      "top_hits": [],
+      "latency_ms": 20.42
+    },
+    {
+      "id": "PG-08",
+      "split": "test",
+      "category": "paraphrase_gap",
+      "query": "要是买方故意把一张大单拆成好几张小单逃避高层签字，系统怎么抓这种作弊？",
+      "passed": true,
+      "rank": 2,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "procurement_policy_v2026_active.md",
+        "keywords": [
+          "7 个自然日",
+          "累计金额"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "archive_scar_and_audit_cases_2025.md",
+          "section": "2025 年度采购品质异常（SCAR）、逾期违约与供应商审计复盘案例集（历史档案） > 案例五：2025 年 10 月某塑料覆盖件供方逾期交货与拆单审计异常",
+          "score": 0.40293,
+          "bm25": 20.6729,
+          "vec": 0.541,
+          "rerank": 0.40293
+        },
+        {
+          "rank": 2,
+          "filename": "procurement_policy_v2026_active.md",
+          "section": "摩托车零部件采购管理制度（V3.0 · 2026 现行有效版） > 一、采购审批权限与金额门槛（2026 现行标准）",
+          "score": 0.104728,
+          "bm25": 22.7019,
+          "vec": 0.471,
+          "rerank": 0.104728
+        }
+      ],
+      "latency_ms": 20.4
+    },
+    {
+      "id": "PG-09",
+      "split": "test",
+      "category": "paraphrase_gap",
+      "query": "冬天零下十几度东北骑车怕打不着火，锂电瓶低温放电劲够不够是怎么验收的？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "qc_spec_electrical_and_efi.md",
+        "keywords": [
+          "180 A",
+          "-18℃"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "qc_spec_electrical_and_efi.md",
+          "section": "摩托车电喷电控与照明电源系统技术规格书（2026 版） > 二、磷酸铁锂摩托车启动电池规范（BAT-12V-9AH）",
+          "score": 0.485084,
+          "bm25": 30.8159,
+          "vec": 0.6046,
+          "rerank": 0.485084
+        },
+        {
+          "rank": 2,
+          "filename": "archive_scar_and_audit_cases_2025.md",
+          "section": "2025 年度采购品质异常（SCAR）、逾期违约与供应商审计复盘案例集（历史档案） > 案例四：2025 年 8 月电喷与锂电瓶批次存储与暗电流排查",
+          "score": 0.211551,
+          "bm25": 32.0995,
+          "vec": 0.5587,
+          "rerank": 0.211551
+        }
+      ],
+      "latency_ms": 19.74
+    },
+    {
+      "id": "PG-10",
+      "split": "test",
+      "category": "paraphrase_gap",
+      "query": "老车型停产以后模具放在仓库里一直没人下单，放满多久才能走流程报废？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "sop_iqc_scar_and_tooling.md",
+        "keywords": [
+          "24 个月"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "section": "品质异常处置（IQC/SCAR/MRB）、定制模具开发与供应商绩效管理 SOP（2026 版） > 三、定制件与专属模具开发验收 SOP（开模费、试模与所有权）",
+          "score": 0.903686,
+          "bm25": 32.0038,
+          "vec": 0.6101,
+          "rerank": 0.903686
+        },
+        {
+          "rank": 2,
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "section": "品质异常处置（IQC/SCAR/MRB）、定制模具开发与供应商绩效管理 SOP（2026 版） > 三、定制件与专属模具开发验收 SOP（开模费、试模与所有权）",
+          "score": 0.346548,
+          "bm25": 29.7926,
+          "vec": 0.5839,
+          "rerank": 0.346548
+        }
+      ],
+      "latency_ms": 20.08
+    },
+    {
+      "id": "DA-01",
+      "split": "dev",
+      "category": "disambiguation",
+      "query": "按 2026 年现行最新制度，单笔超过多少钱的采购订单必须提交采购委员会评审？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "procurement_policy_v2026_active.md",
+        "keywords": [
+          "200,000 元",
+          "采购委员会"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "procurement_policy_v2026_active.md",
+          "section": "摩托车零部件采购管理制度（V3.0 · 2026 现行有效版） > 一、采购审批权限与金额门槛（2026 现行标准）",
+          "score": 0.98179,
+          "bm25": 49.9372,
+          "vec": 0.7281,
+          "rerank": 0.98179
+        },
+        {
+          "rank": 2,
+          "filename": "procurement_policy_v2026_active.md",
+          "section": "摩托车零部件采购管理制度（V3.0 · 2026 现行有效版） > 一、采购审批权限与金额门槛（2026 现行标准）",
+          "score": 0.934102,
+          "bm25": 23.2052,
+          "vec": 0.6906,
+          "rerank": 0.934102
+        },
+        {
+          "rank": 3,
+          "filename": "procurement_policy_v2026_active.md",
+          "section": "摩托车零部件采购管理制度（V3.0 · 2026 现行有效版） > 四、备品备件与零星辅料月度限额",
+          "score": 0.85445,
+          "bm25": 19.1126,
+          "vec": 0.6497,
+          "rerank": 0.85445
+        }
+      ],
+      "latency_ms": 19.99
+    },
+    {
+      "id": "DA-02",
+      "split": "dev",
+      "category": "disambiguation",
+      "query": "A 级战略核心供应商延迟交货，每天按多少比例扣违约金、封顶是多少？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "supplier_contract_tier_a.md",
+        "keywords": [
+          "0.3%",
+          "8%"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "supplier_contract_tier_a.md",
+          "section": "A 级战略核心供应商年度框架采购合同（2026 标准版） > 三、逾期交付违约责任与免责边界",
+          "score": 0.983506,
+          "bm25": 81.268,
+          "vec": 0.7863,
+          "rerank": 0.983506
+        },
+        {
+          "rank": 2,
+          "filename": "supplier_contract_tier_a.md",
+          "section": "A 级战略核心供应商年度框架采购合同（2026 标准版） > 二、结算账期、年度返利与原材料价格联动",
+          "score": 0.371466,
+          "bm25": 48.5537,
+          "vec": 0.6808,
+          "rerank": 0.371466
+        },
+        {
+          "rank": 3,
+          "filename": "supplier_contract_tier_a.md",
+          "section": "A 级战略核心供应商年度框架采购合同（2026 标准版） > 一、产能锁定、交期与滚动预测机制",
+          "score": 0.337181,
+          "bm25": 43.2057,
+          "vec": 0.6974,
+          "rerank": 0.337181
+        }
+      ],
+      "latency_ms": 19.68
+    },
+    {
+      "id": "DA-03",
+      "split": "dev",
+      "category": "disambiguation",
+      "query": "125cc 车型用的 BP-6120-STD 刹车片高温热衰退摩擦系数底线和背板厚度公差是多少？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "qc_spec_braking_system.md",
+        "keywords": [
+          "BP-6120-STD",
+          "0.24",
+          "±0.20 mm"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "qc_spec_braking_system.md",
+          "section": "摩托车制动系统关键零部件技术规格书与质检验收规范（2026 版） > 一、盘式制动器刹车片技术标准（BP-9045-PRO 与 BP-6120-STD）",
+          "score": 0.998754,
+          "bm25": 126.2092,
+          "vec": 0.7124,
+          "rerank": 0.998754
+        },
+        {
+          "rank": 2,
+          "filename": "qc_spec_braking_system.md",
+          "section": "摩托车制动系统关键零部件技术规格书与质检验收规范（2026 版） > 一、盘式制动器刹车片技术标准（BP-9045-PRO 与 BP-6120-STD）",
+          "score": 0.993542,
+          "bm25": 70.3691,
+          "vec": 0.6758,
+          "rerank": 0.993542
+        },
+        {
+          "rank": 3,
+          "filename": "qc_spec_braking_system.md",
+          "section": "摩托车制动系统关键零部件技术规格书与质检验收规范（2026 版） > 三、浮动式不锈钢制动盘技术规范（BD-320-FLT）",
+          "score": 0.883887,
+          "bm25": 30.503,
+          "vec": 0.5905,
+          "rerank": 0.883887
+        }
+      ],
+      "latency_ms": 19.97
+    },
+    {
+      "id": "DA-04",
+      "split": "test",
+      "category": "disambiguation",
+      "query": "目前现行规定下，生产线预计多少小时内面临停线才能走紧急采购通道，事后几个工作日补复盘？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "procurement_policy_v2026_active.md",
+        "keywords": [
+          "48 小时",
+          "3 个工作日"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "procurement_policy_v2026_active.md",
+          "section": "摩托车零部件采购管理制度（V3.0 · 2026 现行有效版） > 二、紧急采购绿色通道",
+          "score": 0.986723,
+          "bm25": 76.4259,
+          "vec": 0.7098,
+          "rerank": 0.986723
+        },
+        {
+          "rank": 2,
+          "filename": "procurement_policy_v2024_archived.md",
+          "section": "摩托车零部件采购管理制度（V2.0 · 2024 历史归档版 · 已废止） > 二、2024 旧版紧急采购绿色通道",
+          "score": 0.696491,
+          "bm25": 74.9643,
+          "vec": 0.6737,
+          "rerank": 0.696491
+        },
+        {
+          "rank": 3,
+          "filename": "procurement_policy_v2025_transition.md",
+          "section": "摩托车零部件采购管理制度（V2.5 · 2025 过渡试行版 · 已替代） > 二、2025 过渡期紧急采购与急单复盘",
+          "score": 0.679276,
+          "bm25": 63.3201,
+          "vec": 0.6754,
+          "rerank": 0.679276
+        }
+      ],
+      "latency_ms": 20.35
+    },
+    {
+      "id": "DA-05",
+      "split": "test",
+      "category": "disambiguation",
+      "query": "公司当前有效制度中，单一制造车间每个月备品备件和零星辅料的请购额度上限是多少？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "procurement_policy_v2026_active.md",
+        "keywords": [
+          "15,000 元"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "procurement_policy_v2026_active.md",
+          "section": "摩托车零部件采购管理制度（V3.0 · 2026 现行有效版） > 四、备品备件与零星辅料月度限额",
+          "score": 0.996297,
+          "bm25": 88.1923,
+          "vec": 0.7218,
+          "rerank": 0.996297
+        },
+        {
+          "rank": 2,
+          "filename": "procurement_policy_v2025_transition.md",
+          "section": "摩托车零部件采购管理制度（V2.5 · 2025 过渡试行版 · 已替代） > 三、2025 过渡期供应商分级与月度零星预算",
+          "score": 0.712168,
+          "bm25": 58.2057,
+          "vec": 0.652,
+          "rerank": 0.712168
+        },
+        {
+          "rank": 3,
+          "filename": "procurement_policy_v2024_archived.md",
+          "section": "摩托车零部件采购管理制度（V2.0 · 2024 历史归档版 · 已废止） > 四、2024 旧版备品备件与零星辅料采购",
+          "score": 0.709408,
+          "bm25": 70.8054,
+          "vec": 0.6689,
+          "rerank": 0.709408
+        }
+      ],
+      "latency_ms": 20.29
+    },
+    {
+      "id": "DA-06",
+      "split": "test",
+      "category": "disambiguation",
+      "query": "目前生效的最新考核办法里，供应商连续几个季度评为 D 级会自动进黑名单并冻结合作多久？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "procurement_policy_v2026_active.md",
+        "keywords": [
+          "连续两个季度",
+          "12 个月"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "procurement_policy_v2026_active.md",
+          "section": "摩托车零部件采购管理制度（V3.0 · 2026 现行有效版） > 三、供应商准入、分级与黑名单管理",
+          "score": 0.985052,
+          "bm25": 68.0231,
+          "vec": 0.6529,
+          "rerank": 0.985052
+        },
+        {
+          "rank": 2,
+          "filename": "procurement_policy_v2024_archived.md",
+          "section": "摩托车零部件采购管理制度（V2.0 · 2024 历史归档版 · 已废止） > 三、2024 旧版供应商信用分级与淘汰规则",
+          "score": 0.687644,
+          "bm25": 72.2773,
+          "vec": 0.636,
+          "rerank": 0.687644
+        },
+        {
+          "rank": 3,
+          "filename": "procurement_policy_v2025_transition.md",
+          "section": "摩托车零部件采购管理制度（V2.5 · 2025 过渡试行版 · 已替代） > 三、2025 过渡期供应商分级与月度零星预算",
+          "score": 0.671193,
+          "bm25": 55.6689,
+          "vec": 0.5971,
+          "rerank": 0.671193
+        }
+      ],
+      "latency_ms": 20.36
+    },
+    {
+      "id": "DA-07",
+      "split": "test",
+      "category": "disambiguation",
+      "query": "B/C 级常规及新准入供应商如果逾期交货，每天扣多少违约金、逾期超几天我方可以单方解约？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "supplier_contract_tier_bc.md",
+        "keywords": [
+          "0.5%",
+          "10 天"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "supplier_contract_tier_bc.md",
+          "section": "B/C 级常规及新准入供应商采购框架合同（2026 标准版） > 三、逾期交付违约金与单方解约条款",
+          "score": 0.992665,
+          "bm25": 97.5538,
+          "vec": 0.8489,
+          "rerank": 0.992665
+        },
+        {
+          "rank": 2,
+          "filename": "supplier_contract_tier_bc.md",
+          "section": "B/C 级常规及新准入供应商采购框架合同（2026 标准版） > 一、交货周期、包装规范与到货验收",
+          "score": 0.592304,
+          "bm25": 62.3713,
+          "vec": 0.7277,
+          "rerank": 0.592304
+        },
+        {
+          "rank": 3,
+          "filename": "supplier_contract_tier_bc.md",
+          "section": "B/C 级常规及新准入供应商采购框架合同（2026 标准版） > 二、结算账期、首单定金与质量保证金",
+          "score": 0.540536,
+          "bm25": 60.2267,
+          "vec": 0.7112,
+          "rerank": 0.540536
+        }
+      ],
+      "latency_ms": 20.21
+    },
+    {
+      "id": "DA-08",
+      "split": "test",
+      "category": "disambiguation",
+      "query": "A 级战略供应商所供安全关键件的质保期和车型停产后备件供应承诺年限分别是多少？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "supplier_contract_tier_a.md",
+        "keywords": [
+          "24 个月",
+          "7 年"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "supplier_contract_tier_a.md",
+          "section": "A 级战略核心供应商年度框架采购合同（2026 标准版） > 五、质保期限与售后备件供应承诺",
+          "score": 0.999359,
+          "bm25": 101.3299,
+          "vec": 0.823,
+          "rerank": 0.999359
+        },
+        {
+          "rank": 2,
+          "filename": "supplier_contract_tier_a.md",
+          "section": "A 级战略核心供应商年度框架采购合同（2026 标准版） > 四、免检绿灯特权与品质兜底约定",
+          "score": 0.865312,
+          "bm25": 41.3975,
+          "vec": 0.7031,
+          "rerank": 0.865312
+        },
+        {
+          "rank": 3,
+          "filename": "supplier_contract_tier_a.md",
+          "section": "A 级战略核心供应商年度框架采购合同（2026 标准版） > 一、产能锁定、交期与滚动预测机制",
+          "score": 0.468618,
+          "bm25": 45.7782,
+          "vec": 0.6997,
+          "rerank": 0.468618
+        }
+      ],
+      "latency_ms": 20.33
+    },
+    {
+      "id": "DA-09",
+      "split": "test",
+      "category": "disambiguation",
+      "query": "普通 B/C 级供应商首年合同需暂扣多少比例的质量保证金，以及常规交货期是几个工作日？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "supplier_contract_tier_bc.md",
+        "keywords": [
+          "5%",
+          "20 万元"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "supplier_contract_tier_bc.md",
+          "section": "B/C 级常规及新准入供应商采购框架合同（2026 标准版） > 二、结算账期、首单定金与质量保证金",
+          "score": 0.990295,
+          "bm25": 80.3678,
+          "vec": 0.7275,
+          "rerank": 0.990295
+        },
+        {
+          "rank": 2,
+          "filename": "supplier_contract_tier_bc.md",
+          "section": "B/C 级常规及新准入供应商采购框架合同（2026 标准版） > 一、交货周期、包装规范与到货验收",
+          "score": 0.96963,
+          "bm25": 60.1374,
+          "vec": 0.7485,
+          "rerank": 0.96963
+        },
+        {
+          "rank": 3,
+          "filename": "supplier_contract_tier_bc.md",
+          "section": "B/C 级常规及新准入供应商采购框架合同（2026 标准版） > 三、逾期交付违约金与单方解约条款",
+          "score": 0.814975,
+          "bm25": 50.843,
+          "vec": 0.6972,
+          "rerank": 0.814975
+        }
+      ],
+      "latency_ms": 20.39
+    },
+    {
+      "id": "DA-10",
+      "split": "test",
+      "category": "disambiguation",
+      "query": "2024 年已废止的旧版制度里，单笔多少元以上要进旧版采购评审小组，3 万至 15 万之间须提供几家书面报价单？",
+      "passed": true,
+      "rank": 1,
+      "distractor_top1": false,
+      "expected": {
+        "filename": "procurement_policy_v2024_archived.md",
+        "keywords": [
+          "150,000 元",
+          "两家"
+        ]
+      },
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "procurement_policy_v2024_archived.md",
+          "section": "摩托车零部件采购管理制度（V2.0 · 2024 历史归档版 · 已废止） > 一、历史采购审批权限与金额门槛（2024 旧标准）",
+          "score": 0.976312,
+          "bm25": 93.0505,
+          "vec": 0.6989,
+          "rerank": 0.976312
+        },
+        {
+          "rank": 2,
+          "filename": "procurement_policy_v2025_transition.md",
+          "section": "摩托车零部件采购管理制度（V2.5 · 2025 过渡试行版 · 已替代） > 一、2025 过渡期采购审批权限与金额门槛",
+          "score": 0.809444,
+          "bm25": 64.9545,
+          "vec": 0.62,
+          "rerank": 0.809444
+        },
+        {
+          "rank": 3,
+          "filename": "procurement_policy_v2026_active.md",
+          "section": "摩托车零部件采购管理制度（V3.0 · 2026 现行有效版） > 一、采购审批权限与金额门槛（2026 现行标准）",
+          "score": 0.796375,
+          "bm25": 50.6807,
+          "vec": 0.6547,
+          "rerank": 0.796375
+        }
+      ],
+      "latency_ms": 20.42
+    },
+    {
+      "id": "MH-01",
+      "split": "dev",
+      "category": "multi_hop",
+      "query": "向一家 B 级供应商首次采购 25 万元的 BP-9045-PRO 刹车片，按 2026 规定要走哪级审批、刹车片高温 300℃ 摩擦系数底线是多少、逾期交货每天怎么扣违约金？",
+      "passed": true,
+      "evidence_ranks": [
+        4,
+        1,
+        2
+      ],
+      "evidence_recall": 1.0,
+      "decomposed": true,
+      "sub_queries": [
+        "向一家 B 级供应商首次采购 25 万元的 BP-9045-PRO 刹车片，2026 规定要走哪级审批",
+        "BP-9045-PRO 刹车片高温 300℃ 摩擦系数底线是多少",
+        "B 级供应商 逾期交货每天怎么扣违约金"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "qc_spec_braking_system.md",
+          "section": "摩托车制动系统关键零部件技术规格书与质检验收规范（2026 版） > 一、盘式制动器刹车片技术标准（BP-9045-PRO 与 BP-6120-STD）",
+          "score": 0.996016,
+          "bm25": 72.4393,
+          "vec": 0.7224,
+          "rerank": 0.996016
+        },
+        {
+          "rank": 2,
+          "filename": "supplier_contract_tier_bc.md",
+          "section": "B/C 级常规及新准入供应商采购框架合同（2026 标准版） > 三、逾期交付违约金与单方解约条款",
+          "score": 0.910369,
+          "bm25": 40.8427,
+          "vec": 0.7694,
+          "rerank": 0.910369
+        },
+        {
+          "rank": 3,
+          "filename": "procurement_policy_v2026_active.md",
+          "section": "摩托车零部件采购管理制度（V3.0 · 2026 现行有效版） > 一、采购审批权限与金额门槛（2026 现行标准）",
+          "score": 0.902001,
+          "bm25": 23.7651,
+          "vec": 0.6603,
+          "rerank": 0.902001
+        }
+      ],
+      "latency_ms": 28851.41
+    },
+    {
+      "id": "MH-02",
+      "split": "dev",
+      "category": "multi_hop",
+      "query": "一家 A 级战略供应商供应的 CH-520-HD 链条，最低破断载荷是多少？该供应商能享受多少比例的免检绿灯以及月结多少天账期？",
+      "passed": true,
+      "evidence_ranks": [
+        3,
+        1,
+        2
+      ],
+      "evidence_recall": 1.0,
+      "decomposed": true,
+      "sub_queries": [
+        "一家 A 级战略供应商供应的 CH-520-HD 链条，最低破断载荷是多少",
+        "A 级战略供应商 该供应商能享受多少比例的免检绿灯",
+        "A 级战略供应商 月结多少天账期"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "supplier_contract_tier_a.md",
+          "section": "A 级战略核心供应商年度框架采购合同（2026 标准版） > 四、免检绿灯特权与品质兜底约定",
+          "score": 0.991928,
+          "bm25": 66.1352,
+          "vec": 0.7772,
+          "rerank": 0.991928
+        },
+        {
+          "rank": 2,
+          "filename": "supplier_contract_tier_a.md",
+          "section": "A 级战略核心供应商年度框架采购合同（2026 标准版） > 二、结算账期、年度返利与原材料价格联动",
+          "score": 0.988671,
+          "bm25": 35.6797,
+          "vec": 0.7288,
+          "rerank": 0.988671
+        },
+        {
+          "rank": 3,
+          "filename": "qc_spec_drivetrain_and_chassis.md",
+          "section": "摩托车传动系统与底盘行走件技术规格书与验收规范（2026 版） > 一、传动链条技术标准（CH-520-HD 与 CH-428-STD）",
+          "score": 0.98578,
+          "bm25": 55.0722,
+          "vec": 0.6126,
+          "rerank": 0.98578
+        }
+      ],
+      "latency_ms": 28869.43
+    },
+    {
+      "id": "MH-03",
+      "split": "dev",
+      "category": "multi_hop",
+      "query": "某 B 级供方送来的 CH-520-HD 链条来料拉力抽检出现不合格，按规程怎么复检退货，以及签发 SCAR 后供方几小时响应、几天交 8D 报告？",
+      "passed": true,
+      "evidence_ranks": [
+        1,
+        2
+      ],
+      "evidence_recall": 1.0,
+      "decomposed": true,
+      "sub_queries": [
+        "某 B 级供方送来的 CH-520-HD 链条来料拉力抽检出现不合格，规程怎么复检退货",
+        "签发 SCAR 后供方几小时响应",
+        "几天交 8D 报告"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "qc_spec_drivetrain_and_chassis.md",
+          "section": "摩托车传动系统与底盘行走件技术规格书与验收规范（2026 版） > 一、传动链条技术标准（CH-520-HD 与 CH-428-STD）",
+          "score": 0.974516,
+          "bm25": 67.0665,
+          "vec": 0.6995,
+          "rerank": 0.974516
+        },
+        {
+          "rank": 2,
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "section": "品质异常处置（IQC/SCAR/MRB）、定制模具开发与供应商绩效管理 SOP（2026 版） > 一、来料检验（IQC）、品质异常单（SCAR）与 8D 闭环流程",
+          "score": 0.941582,
+          "bm25": 20.0208,
+          "vec": 0.6168,
+          "rerank": 0.941582
+        },
+        {
+          "rank": 3,
+          "filename": "qc_spec_drivetrain_and_chassis.md",
+          "section": "摩托车传动系统与底盘行走件技术规格书与验收规范（2026 版） > 一、传动链条技术标准（CH-520-HD 与 CH-428-STD）",
+          "score": 0.838832,
+          "bm25": 37.3414,
+          "vec": 0.6293,
+          "rerank": 0.838832
+        }
+      ],
+      "latency_ms": 28882.36
+    },
+    {
+      "id": "MH-04",
+      "split": "dev",
+      "category": "multi_hop",
+      "query": "如果发现某家供应商伪造检测报告并向采购员行贿，按 2026 制度与 SOP 会怎么列入黑名单、冻结或永久拉黑，并按什么倍数索赔？",
+      "passed": true,
+      "evidence_ranks": [
+        2,
+        1
+      ],
+      "evidence_recall": 1.0,
+      "decomposed": false,
+      "sub_queries": [
+        "如果发现某家供应商伪造检测报告并向采购员行贿，按 2026 制度与 SOP 会怎么列入黑名单、冻结或永久拉黑，并按什么倍数索赔？"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "section": "品质异常处置（IQC/SCAR/MRB）、定制模具开发与供应商绩效管理 SOP（2026 版） > 四、供应商季度绩效打分模型与反商业贿赂红线",
+          "score": 0.988997,
+          "bm25": 83.7328,
+          "vec": 0.6682,
+          "rerank": 0.988997
+        },
+        {
+          "rank": 2,
+          "filename": "procurement_policy_v2026_active.md",
+          "section": "摩托车零部件采购管理制度（V3.0 · 2026 现行有效版） > 三、供应商准入、分级与黑名单管理",
+          "score": 0.796063,
+          "bm25": 52.8946,
+          "vec": 0.6339,
+          "rerank": 0.796063
+        },
+        {
+          "rank": 3,
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "section": "品质异常处置（IQC/SCAR/MRB）、定制模具开发与供应商绩效管理 SOP（2026 版） > 三、定制件与专属模具开发验收 SOP（开模费、试模与所有权）",
+          "score": 0.216149,
+          "bm25": 30.0394,
+          "vec": 0.5834,
+          "rerank": 0.216149
+        }
+      ],
+      "latency_ms": 21.93
+    },
+    {
+      "id": "MH-05",
+      "split": "test",
+      "category": "multi_hop",
+      "query": "准备向新准入的 B 级供应商下单 8 万元的 ECU-250-EFI 电喷控制器（首次批量），除了双签和比价单外还需哪个部门会签？ECU 防水等级是什么？首单最多能预付多少定金？",
+      "passed": true,
+      "evidence_ranks": [
+        3,
+        1,
+        2
+      ],
+      "evidence_recall": 1.0,
+      "decomposed": true,
+      "sub_queries": [
+        "准备向新准入的 B 级供应商下单 8 万元的 ECU-250-EFI 电喷控制器（首次批量），双签和比价单外还需哪个部门会签",
+        "ECU-250-EFI ECU 防水等级是什么",
+        "新准入的 B 级供应商 首单最多能预付多少定金"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "qc_spec_electrical_and_efi.md",
+          "section": "摩托车电喷电控与照明电源系统技术规格书（2026 版） > 一、单缸/双缸电喷控制器技术规范（ECU-250-EFI）",
+          "score": 0.978912,
+          "bm25": 23.534,
+          "vec": 0.6671,
+          "rerank": 0.978912
+        },
+        {
+          "rank": 2,
+          "filename": "supplier_contract_tier_bc.md",
+          "section": "B/C 级常规及新准入供应商采购框架合同（2026 标准版） > 二、结算账期、首单定金与质量保证金",
+          "score": 0.967563,
+          "bm25": 44.0388,
+          "vec": 0.7149,
+          "rerank": 0.967563
+        },
+        {
+          "rank": 3,
+          "filename": "procurement_policy_v2026_active.md",
+          "section": "摩托车零部件采购管理制度（V3.0 · 2026 现行有效版） > 一、采购审批权限与金额门槛（2026 现行标准）",
+          "score": 0.869125,
+          "bm25": 43.3232,
+          "vec": 0.5701,
+          "rerank": 0.869125
+        }
+      ],
+      "latency_ms": 28824.99
+    },
+    {
+      "id": "MH-06",
+      "split": "test",
+      "category": "multi_hop",
+      "query": "总装线 BP-9045-PRO 刹车片库存告急预计 36 小时后停线，按 2026 规则能不能跳过三家比价直接向 A 级战略商急单采购？急单交期与事后复盘时限分别是多少？",
+      "passed": true,
+      "evidence_ranks": [
+        1,
+        5
+      ],
+      "evidence_recall": 1.0,
+      "decomposed": false,
+      "sub_queries": [
+        "总装线 BP-9045-PRO 刹车片库存告急预计 36 小时后停线，按 2026 规则能不能跳过三家比价直接向 A 级战略商急单采购？急单交期与事后复盘时限分别是多少？"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "procurement_policy_v2026_active.md",
+          "section": "摩托车零部件采购管理制度（V3.0 · 2026 现行有效版） > 二、紧急采购绿色通道",
+          "score": 0.98617,
+          "bm25": 77.1761,
+          "vec": 0.6883,
+          "rerank": 0.98617
+        },
+        {
+          "rank": 2,
+          "filename": "supplier_contract_tier_a.md",
+          "section": "A 级战略核心供应商年度框架采购合同（2026 标准版） > 三、逾期交付违约责任与免责边界",
+          "score": 0.747984,
+          "bm25": 62.0612,
+          "vec": 0.6514,
+          "rerank": 0.747984
+        },
+        {
+          "rank": 3,
+          "filename": "procurement_policy_v2025_transition.md",
+          "section": "摩托车零部件采购管理制度（V2.5 · 2025 过渡试行版 · 已替代） > 二、2025 过渡期紧急采购与急单复盘",
+          "score": 0.705035,
+          "bm25": 58.7983,
+          "vec": 0.6811,
+          "rerank": 0.705035
+        }
+      ],
+      "latency_ms": 21.22
+    },
+    {
+      "id": "MH-07",
+      "split": "test",
+      "category": "multi_hop",
+      "query": "新开发一款定制锻造卡钳模具（对应 BC-400-CNC），供方垫资开模满多少套后分摊费取消、必须通过哪三级试模和 PPAP 什么等级验收、成品耐压测试标准是多少？",
+      "passed": true,
+      "evidence_ranks": [
+        1,
+        2
+      ],
+      "evidence_recall": 1.0,
+      "decomposed": true,
+      "sub_queries": [
+        "新开发一款定制锻造卡钳模具（对应 BC-400-CNC），供方垫资开模满多少套后分摊费取消",
+        "必须通过哪三级试模和 PPAP 什么等级验收",
+        "BC-400-CNC 成品耐压测试标准是多少"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "section": "品质异常处置（IQC/SCAR/MRB）、定制模具开发与供应商绩效管理 SOP（2026 版） > 三、定制件与专属模具开发验收 SOP（开模费、试模与所有权）",
+          "score": 0.975463,
+          "bm25": 70.7078,
+          "vec": 0.6121,
+          "rerank": 0.975463
+        },
+        {
+          "rank": 2,
+          "filename": "qc_spec_braking_system.md",
+          "section": "摩托车制动系统关键零部件技术规格书与质检验收规范（2026 版） > 二、对向四活塞锻造制动卡钳规范（BC-400-CNC）",
+          "score": 0.974595,
+          "bm25": 31.01,
+          "vec": 0.6543,
+          "rerank": 0.974595
+        },
+        {
+          "rank": 3,
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "section": "品质异常处置（IQC/SCAR/MRB）、定制模具开发与供应商绩效管理 SOP（2026 版） > 四、供应商季度绩效打分模型与反商业贿赂红线",
+          "score": 0.223709,
+          "bm25": 24.9393,
+          "vec": 0.5035,
+          "rerank": 0.223709
+        }
+      ],
+      "latency_ms": 22515.81
+    },
+    {
+      "id": "MH-08",
+      "split": "test",
+      "category": "multi_hop",
+      "query": "供应商季度综合绩效评分的 Q/C/D/S 四项权重各是多少？拿到 92 分评为 A 级后，年度采购满 600 万元可以享受多少返利？",
+      "passed": true,
+      "evidence_ranks": [
+        1,
+        2
+      ],
+      "evidence_recall": 1.0,
+      "decomposed": true,
+      "sub_queries": [
+        "供应商季度综合绩效评分的 Q/C/D/S 四项权重各是多少",
+        "拿到 92 分评为 A 级后，年度采购满 600 万元可以享受多少返利"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "section": "品质异常处置（IQC/SCAR/MRB）、定制模具开发与供应商绩效管理 SOP（2026 版） > 四、供应商季度绩效打分模型与反商业贿赂红线",
+          "score": 0.869801,
+          "bm25": 43.4485,
+          "vec": 0.6197,
+          "rerank": 0.869801
+        },
+        {
+          "rank": 2,
+          "filename": "supplier_contract_tier_a.md",
+          "section": "A 级战略核心供应商年度框架采购合同（2026 标准版） > 二、结算账期、年度返利与原材料价格联动",
+          "score": 0.539534,
+          "bm25": 45.263,
+          "vec": 0.6312,
+          "rerank": 0.539534
+        },
+        {
+          "rank": 3,
+          "filename": "procurement_policy_v2026_active.md",
+          "section": "摩托车零部件采购管理制度（V3.0 · 2026 现行有效版） > 三、供应商准入、分级与黑名单管理",
+          "score": 0.191041,
+          "bm25": 35.6036,
+          "vec": 0.5228,
+          "rerank": 0.191041
+        }
+      ],
+      "latency_ms": 27492.31
+    },
+    {
+      "id": "MH-09",
+      "split": "test",
+      "category": "multi_hop",
+      "query": "一家 B 级供应商交付的 FK-41-USD 倒置前减震器在 IQC 抽检中发现油封渗油，能否申请 MRB 让步接收？如果不允许，供方须在几个工作日内免费换货以及该安全件质保期是多久？",
+      "passed": true,
+      "evidence_ranks": [
+        2,
+        5,
+        1
+      ],
+      "evidence_recall": 1.0,
+      "decomposed": true,
+      "sub_queries": [
+        "一家 B 级供应商交付的 FK-41-USD 倒置前减震器在 IQC 抽检中发现油封渗油，能否申请 MRB 让步接收",
+        "如果不允许，供方须在几个工作日内免费换货",
+        "B 级供应商 该安全件质保期是多久"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "supplier_contract_tier_bc.md",
+          "section": "B/C 级常规及新准入供应商采购框架合同（2026 标准版） > 四、质保期与不合格品退换货约定",
+          "score": 0.962156,
+          "bm25": 28.6671,
+          "vec": 0.726,
+          "rerank": 0.962156
+        },
+        {
+          "rank": 2,
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "section": "品质异常处置（IQC/SCAR/MRB）、定制模具开发与供应商绩效管理 SOP（2026 版） > 二、让步接收（MRB 材料评审委员会）特采权限",
+          "score": 0.889894,
+          "bm25": 44.5258,
+          "vec": 0.6896,
+          "rerank": 0.889894
+        },
+        {
+          "rank": 3,
+          "filename": "qc_spec_drivetrain_and_chassis.md",
+          "section": "摩托车传动系统与底盘行走件技术规格书与验收规范（2026 版） > 三、倒置液压前减震器总成规范（FK-41-USD）",
+          "score": 0.806279,
+          "bm25": 66.469,
+          "vec": 0.6599,
+          "rerank": 0.806279
+        }
+      ],
+      "latency_ms": 38937.76
+    },
+    {
+      "id": "MH-10",
+      "split": "test",
+      "category": "multi_hop",
+      "query": "某 C 级供应商交的 HL-LED-65W 大灯在冷热冲击测试后起雾不合格，而且本批货还逾期了 12 天：按规范起雾测试的温区循环要求是什么，我方能否单方解除这笔订单？",
+      "passed": true,
+      "evidence_ranks": [
+        2,
+        1
+      ],
+      "evidence_recall": 1.0,
+      "decomposed": true,
+      "sub_queries": [
+        "某 C 级供应商交的 HL-LED-65W 大灯在冷热冲击测试后起雾不合格，本批货还逾期了 12 天：按规范起雾测试的温区循环要求是什么",
+        "C 级供应商 我方能否单方解除这笔订单"
+      ],
+      "top_hits": [
+        {
+          "rank": 1,
+          "filename": "supplier_contract_tier_bc.md",
+          "section": "B/C 级常规及新准入供应商采购框架合同（2026 标准版） > 三、逾期交付违约金与单方解约条款",
+          "score": 0.964771,
+          "bm25": 40.4206,
+          "vec": 0.6687,
+          "rerank": 0.964771
+        },
+        {
+          "rank": 2,
+          "filename": "qc_spec_electrical_and_efi.md",
+          "section": "摩托车电喷电控与照明电源系统技术规格书（2026 版） > 三、全 LED 透镜前大灯总成规范（HL-LED-65W）",
+          "score": 0.891381,
+          "bm25": 82.6167,
+          "vec": 0.6111,
+          "rerank": 0.891381
+        },
+        {
+          "rank": 3,
+          "filename": "supplier_contract_tier_a.md",
+          "section": "A 级战略核心供应商年度框架采购合同（2026 标准版） > 三、逾期交付违约责任与免责边界",
+          "score": 0.484195,
+          "bm25": 34.0426,
+          "vec": 0.6449,
+          "rerank": 0.484195
+        }
+      ],
+      "latency_ms": 15645.87
+    },
+    {
+      "id": "UA-01",
+      "split": "dev",
+      "category": "unanswerable",
+      "query": "公司总部员工食堂的午餐餐补标准和加班打车报销额度是多少？",
+      "passed": true,
+      "hit_count": 0,
+      "top_raw_rerank_score": 0.00171,
+      "top_hits": [],
+      "latency_ms": 21.93
+    },
+    {
+      "id": "UA-02",
+      "split": "dev",
+      "category": "unanswerable",
+      "query": "航空发动机涡轮增压器 TB-900-TURBO 的耐高温叶片蠕变验收国标是什么？",
+      "passed": true,
+      "hit_count": 0,
+      "top_raw_rerank_score": 0.00228,
+      "top_hits": [],
+      "latency_ms": 20.23
+    },
+    {
+      "id": "UA-03",
+      "split": "test",
+      "category": "unanswerable",
+      "query": "新能源汽车 800V 碳化硅逆变器模块 INV-800-SIC 的绝缘耐压测试规范是多少？",
+      "passed": true,
+      "hit_count": 0,
+      "top_raw_rerank_score": 0.005746,
+      "top_hits": [],
+      "latency_ms": 20.52
+    },
+    {
+      "id": "UA-04",
+      "split": "test",
+      "category": "unanswerable",
+      "query": "研发部员工年度年假天数、病假扣薪比例以及公积金缴存基数怎么算？",
+      "passed": true,
+      "hit_count": 0,
+      "top_raw_rerank_score": 0.00242,
+      "top_hits": [],
+      "latency_ms": 19.99
+    },
+    {
+      "id": "UA-05",
+      "split": "test",
+      "category": "unanswerable",
+      "query": "欧洲海运集装箱滞港费（Demurrage）与德国汉堡港清关关税税率表在哪里查？",
+      "passed": true,
+      "hit_count": 0,
+      "top_raw_rerank_score": 0.00049,
+      "top_hits": [],
+      "latency_ms": 20.62
+    },
+    {
+      "id": "UA-06",
+      "split": "test",
+      "category": "unanswerable",
+      "query": "摩托车智能车机安卓大屏 DASH-TFT-10 的蓝牙 5.3 射频认证和 CarPlay 授权费是多少？",
+      "passed": true,
+      "hit_count": 0,
+      "top_raw_rerank_score": 0.002824,
+      "top_hits": [],
+      "latency_ms": 23.8
+    }
+  ]
+}

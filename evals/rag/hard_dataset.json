@@ -1,0 +1,646 @@
+{
+  "version": "1.0",
+  "description": "摩托车零部件企业级采购 RAG 五维难例评测基准（8份多章节文档，44题，严格拆分 dev/test）",
+  "corpus": [
+    {
+      "filename": "procurement_policy_v2024_archived.md",
+      "category": "policy",
+      "description": "2024年历史归档版采购管理制度（已废止）"
+    },
+    {
+      "filename": "procurement_policy_v2026_active.md",
+      "category": "policy",
+      "description": "2026年现行有效版采购管理制度 V3.0"
+    },
+    {
+      "filename": "supplier_contract_tier_a.md",
+      "category": "contract",
+      "description": "2026年A级战略核心供应商年度框架采购合同"
+    },
+    {
+      "filename": "supplier_contract_tier_bc.md",
+      "category": "contract",
+      "description": "2026年B/C级常规及新准入供应商采购框架合同"
+    },
+    {
+      "filename": "qc_spec_braking_system.md",
+      "category": "spec",
+      "description": "2026年制动系统关键零部件技术规格书与质检验收规范"
+    },
+    {
+      "filename": "qc_spec_drivetrain_and_chassis.md",
+      "category": "spec",
+      "description": "2026年传动系统与底盘行走件技术规格书与验收规范"
+    },
+    {
+      "filename": "qc_spec_electrical_and_efi.md",
+      "category": "spec",
+      "description": "2026年电喷电控与照明电源系统技术规格书"
+    },
+    {
+      "filename": "sop_iqc_scar_and_tooling.md",
+      "category": "sop",
+      "description": "2026年品质异常处置（IQC/SCAR/MRB）、定制模具开发与供应商绩效管理SOP"
+    },
+    {
+      "filename": "procurement_policy_v2025_transition.md",
+      "category": "policy",
+      "description": "2025年过渡试行版采购管理制度（已替代）"
+    },
+    {
+      "filename": "supplier_contract_mro_and_packaging.md",
+      "category": "contract",
+      "description": "2026年MRO备品备件、包装耗材与物流辅料框架合同"
+    },
+    {
+      "filename": "qc_spec_engine_and_exhaust.md",
+      "category": "spec",
+      "description": "2026年发动机本体件与排气进气系统技术规格书"
+    },
+    {
+      "filename": "qc_spec_frame_tires_and_body.md",
+      "category": "spec",
+      "description": "2026年车架焊接件、真空轮胎与塑料覆盖件技术规格书"
+    },
+    {
+      "filename": "sop_warehouse_logistics_and_finance.md",
+      "category": "sop",
+      "description": "2026年仓储收货入库、财务对账结算与供应链异常费用核销SOP"
+    },
+    {
+      "filename": "archive_scar_and_audit_cases_2025.md",
+      "category": "general",
+      "description": "2025年度采购品质异常（SCAR）、逾期违约与供应商审计复盘案例集"
+    }
+  ],
+  "queries": [
+    {
+      "id": "SH-01",
+      "split": "dev",
+      "category": "single_hop_spec",
+      "query": "BC-400-CNC 制动卡钳的极限爆破压力和盐雾测试要求是多少？",
+      "required_evidence": [
+        {
+          "filename": "qc_spec_braking_system.md",
+          "keywords": ["35.0 MPa", "96 小时"]
+        }
+      ]
+    },
+    {
+      "id": "SH-02",
+      "split": "dev",
+      "category": "single_hop_spec",
+      "query": "ECU-250-EFI 电喷控制器休眠时的静态暗电流上限是多少？",
+      "required_evidence": [
+        {
+          "filename": "qc_spec_electrical_and_efi.md",
+          "keywords": ["1.5 mA"]
+        }
+      ]
+    },
+    {
+      "id": "SH-03",
+      "split": "test",
+      "category": "single_hop_spec",
+      "query": "BD-320-FLT 浮动制动盘的热处理硬度和端面跳动上限是多少？",
+      "required_evidence": [
+        {
+          "filename": "qc_spec_braking_system.md",
+          "keywords": ["HRC 34 - 38", "0.08 mm"]
+        }
+      ]
+    },
+    {
+      "id": "SH-04",
+      "split": "test",
+      "category": "single_hop_spec",
+      "query": "SP-45T-CRMO 后链轮采用什么钢材，齿面表面硬度要求是多少？",
+      "required_evidence": [
+        {
+          "filename": "qc_spec_drivetrain_and_chassis.md",
+          "keywords": ["20CrMnTi", "HRC 58 - 62"]
+        }
+      ]
+    },
+    {
+      "id": "SH-05",
+      "split": "test",
+      "category": "single_hop_spec",
+      "query": "FK-41-USD 倒置前减震器内管镀硬铬厚度和耐久往复测试次数要求？",
+      "required_evidence": [
+        {
+          "filename": "qc_spec_drivetrain_and_chassis.md",
+          "keywords": ["25 μm", "50 万次"]
+        }
+      ]
+    },
+    {
+      "id": "SH-06",
+      "split": "test",
+      "category": "single_hop_spec",
+      "query": "BR-6204-2RS 轮毂轴承要求什么径向游隙和静音振动等级？",
+      "required_evidence": [
+        {
+          "filename": "qc_spec_drivetrain_and_chassis.md",
+          "keywords": ["C3", "Z3V3"]
+        }
+      ]
+    },
+    {
+      "id": "SH-07",
+      "split": "test",
+      "category": "single_hop_spec",
+      "query": "BAT-12V-9AH 磷酸铁锂电池在零下 18 度的冷启动电流 CCA 和过充保护阈值是多少？",
+      "required_evidence": [
+        {
+          "filename": "qc_spec_electrical_and_efi.md",
+          "keywords": ["180 A", "14.6V"]
+        }
+      ]
+    },
+    {
+      "id": "SH-08",
+      "split": "test",
+      "category": "single_hop_spec",
+      "query": "HL-LED-65W 前大灯远光中心发光强度底线和冷热冲击循环次数是多少？",
+      "required_evidence": [
+        {
+          "filename": "qc_spec_electrical_and_efi.md",
+          "keywords": ["35,000 cd", "20 个循环"]
+        }
+      ]
+    },
+
+    {
+      "id": "PG-01",
+      "split": "dev",
+      "category": "paraphrase_gap",
+      "query": "供应商私下给采购员塞回扣被抓到，按公司规矩怎么罚钱？",
+      "required_evidence": [
+        {
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "keywords": ["10 倍", "20%"]
+        }
+      ]
+    },
+    {
+      "id": "PG-02",
+      "split": "dev",
+      "category": "paraphrase_gap",
+      "query": "车子停在车库里放两周就打不着火亏电，电控盒子这块的待机耗电底线怎么定的？",
+      "required_evidence": [
+        {
+          "filename": "qc_spec_electrical_and_efi.md",
+          "keywords": ["1.5 mA"]
+        }
+      ]
+    },
+    {
+      "id": "PG-03",
+      "split": "dev",
+      "category": "paraphrase_gap",
+      "query": "如果是供应商自己做坏了模具、连续试打三次都做不出合格样品，重新改模的钱谁掏？",
+      "required_evidence": [
+        {
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "keywords": ["供应商自行承担"]
+        }
+      ]
+    },
+    {
+      "id": "PG-04",
+      "split": "test",
+      "category": "paraphrase_gap",
+      "query": "供应商如果拿着我们出钱开的专属模具偷偷做副厂件往外卖，怎么向他索赔？",
+      "required_evidence": [
+        {
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "keywords": ["5 倍"]
+        }
+      ]
+    },
+    {
+      "id": "PG-05",
+      "split": "test",
+      "category": "paraphrase_gap",
+      "query": "铝锭和钢材涨价太猛了，大客户战略供货商涨多少才能坐下来重谈单价？",
+      "required_evidence": [
+        {
+          "filename": "supplier_contract_tier_a.md",
+          "keywords": ["±8%", "30 个自然日"]
+        }
+      ]
+    },
+    {
+      "id": "PG-06",
+      "split": "test",
+      "category": "paraphrase_gap",
+      "query": "高速急刹的时候怕车把发抖，刹车盘出厂前动平衡和平面摆动怎么卡控的？",
+      "required_evidence": [
+        {
+          "filename": "qc_spec_braking_system.md",
+          "keywords": ["0.08 mm", "15 g·cm"]
+        }
+      ]
+    },
+    {
+      "id": "PG-07",
+      "split": "test",
+      "category": "paraphrase_gap",
+      "query": "有一批塑料壳子稍微有点不起眼的小划痕但急着装车，想走特批放行的话要扣多少钱、找谁签字？",
+      "required_evidence": [
+        {
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "keywords": ["5% - 10%", "MRB"]
+        }
+      ]
+    },
+    {
+      "id": "PG-08",
+      "split": "test",
+      "category": "paraphrase_gap",
+      "query": "要是买方故意把一张大单拆成好几张小单逃避高层签字，系统怎么抓这种作弊？",
+      "required_evidence": [
+        {
+          "filename": "procurement_policy_v2026_active.md",
+          "keywords": ["7 个自然日", "累计金额"]
+        }
+      ]
+    },
+    {
+      "id": "PG-09",
+      "split": "test",
+      "category": "paraphrase_gap",
+      "query": "冬天零下十几度东北骑车怕打不着火，锂电瓶低温放电劲够不够是怎么验收的？",
+      "required_evidence": [
+        {
+          "filename": "qc_spec_electrical_and_efi.md",
+          "keywords": ["180 A", "-18℃"]
+        }
+      ]
+    },
+    {
+      "id": "PG-10",
+      "split": "test",
+      "category": "paraphrase_gap",
+      "query": "老车型停产以后模具放在仓库里一直没人下单，放满多久才能走流程报废？",
+      "required_evidence": [
+        {
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "keywords": ["24 个月"]
+        }
+      ]
+    },
+
+    {
+      "id": "DA-01",
+      "split": "dev",
+      "category": "disambiguation",
+      "query": "按 2026 年现行最新制度，单笔超过多少钱的采购订单必须提交采购委员会评审？",
+      "required_evidence": [
+        {
+          "filename": "procurement_policy_v2026_active.md",
+          "keywords": ["200,000 元", "采购委员会"]
+        }
+      ],
+      "distractor_filenames": ["procurement_policy_v2024_archived.md"]
+    },
+    {
+      "id": "DA-02",
+      "split": "dev",
+      "category": "disambiguation",
+      "query": "A 级战略核心供应商延迟交货，每天按多少比例扣违约金、封顶是多少？",
+      "required_evidence": [
+        {
+          "filename": "supplier_contract_tier_a.md",
+          "keywords": ["0.3%", "8%"]
+        }
+      ],
+      "distractor_filenames": ["supplier_contract_tier_bc.md"]
+    },
+    {
+      "id": "DA-03",
+      "split": "dev",
+      "category": "disambiguation",
+      "query": "125cc 车型用的 BP-6120-STD 刹车片高温热衰退摩擦系数底线和背板厚度公差是多少？",
+      "required_evidence": [
+        {
+          "filename": "qc_spec_braking_system.md",
+          "keywords": ["BP-6120-STD", "0.24", "±0.20 mm"]
+        }
+      ],
+      "distractor_filenames": []
+    },
+    {
+      "id": "DA-04",
+      "split": "test",
+      "category": "disambiguation",
+      "query": "目前现行规定下，生产线预计多少小时内面临停线才能走紧急采购通道，事后几个工作日补复盘？",
+      "required_evidence": [
+        {
+          "filename": "procurement_policy_v2026_active.md",
+          "keywords": ["48 小时", "3 个工作日"]
+        }
+      ],
+      "distractor_filenames": ["procurement_policy_v2024_archived.md"]
+    },
+    {
+      "id": "DA-05",
+      "split": "test",
+      "category": "disambiguation",
+      "query": "公司当前有效制度中，单一制造车间每个月备品备件和零星辅料的请购额度上限是多少？",
+      "required_evidence": [
+        {
+          "filename": "procurement_policy_v2026_active.md",
+          "keywords": ["15,000 元"]
+        }
+      ],
+      "distractor_filenames": ["procurement_policy_v2024_archived.md"]
+    },
+    {
+      "id": "DA-06",
+      "split": "test",
+      "category": "disambiguation",
+      "query": "目前生效的最新考核办法里，供应商连续几个季度评为 D 级会自动进黑名单并冻结合作多久？",
+      "required_evidence": [
+        {
+          "filename": "procurement_policy_v2026_active.md",
+          "keywords": ["连续两个季度", "12 个月"]
+        }
+      ],
+      "distractor_filenames": ["procurement_policy_v2024_archived.md"]
+    },
+    {
+      "id": "DA-07",
+      "split": "test",
+      "category": "disambiguation",
+      "query": "B/C 级常规及新准入供应商如果逾期交货，每天扣多少违约金、逾期超几天我方可以单方解约？",
+      "required_evidence": [
+        {
+          "filename": "supplier_contract_tier_bc.md",
+          "keywords": ["0.5%", "10 天"]
+        }
+      ],
+      "distractor_filenames": ["supplier_contract_tier_a.md"]
+    },
+    {
+      "id": "DA-08",
+      "split": "test",
+      "category": "disambiguation",
+      "query": "A 级战略供应商所供安全关键件的质保期和车型停产后备件供应承诺年限分别是多少？",
+      "required_evidence": [
+        {
+          "filename": "supplier_contract_tier_a.md",
+          "keywords": ["24 个月", "7 年"]
+        }
+      ],
+      "distractor_filenames": ["supplier_contract_tier_bc.md"]
+    },
+    {
+      "id": "DA-09",
+      "split": "test",
+      "category": "disambiguation",
+      "query": "普通 B/C 级供应商首年合同需暂扣多少比例的质量保证金，以及常规交货期是几个工作日？",
+      "required_evidence": [
+        {
+          "filename": "supplier_contract_tier_bc.md",
+          "keywords": ["5%", "20 万元"]
+        }
+      ],
+      "distractor_filenames": ["supplier_contract_tier_a.md"]
+    },
+    {
+      "id": "DA-10",
+      "split": "test",
+      "category": "disambiguation",
+      "query": "2024 年已废止的旧版制度里，单笔多少元以上要进旧版采购评审小组，3 万至 15 万之间须提供几家书面报价单？",
+      "required_evidence": [
+        {
+          "filename": "procurement_policy_v2024_archived.md",
+          "keywords": ["150,000 元", "两家"]
+        }
+      ],
+      "distractor_filenames": ["procurement_policy_v2026_active.md"]
+    },
+
+    {
+      "id": "MH-01",
+      "split": "dev",
+      "category": "multi_hop",
+      "query": "向一家 B 级供应商首次采购 25 万元的 BP-9045-PRO 刹车片，按 2026 规定要走哪级审批、刹车片高温 300℃ 摩擦系数底线是多少、逾期交货每天怎么扣违约金？",
+      "required_evidence": [
+        {
+          "filename": "procurement_policy_v2026_active.md",
+          "keywords": ["采购委员会", "总经理"]
+        },
+        {
+          "filename": "qc_spec_braking_system.md",
+          "keywords": ["BP-9045-PRO", "0.28"]
+        },
+        {
+          "filename": "supplier_contract_tier_bc.md",
+          "keywords": ["0.5%", "10%"]
+        }
+      ]
+    },
+    {
+      "id": "MH-02",
+      "split": "dev",
+      "category": "multi_hop",
+      "query": "一家 A 级战略供应商供应的 CH-520-HD 链条，最低破断载荷是多少？该供应商能享受多少比例的免检绿灯以及月结多少天账期？",
+      "required_evidence": [
+        {
+          "filename": "qc_spec_drivetrain_and_chassis.md",
+          "keywords": ["CH-520-HD", "32.0 kN"]
+        },
+        {
+          "filename": "supplier_contract_tier_a.md",
+          "keywords": ["30%", "免检"]
+        },
+        {
+          "filename": "supplier_contract_tier_a.md",
+          "keywords": ["月结 45 天"]
+        }
+      ]
+    },
+    {
+      "id": "MH-03",
+      "split": "dev",
+      "category": "multi_hop",
+      "query": "某 B 级供方送来的 CH-520-HD 链条来料拉力抽检出现不合格，按规程怎么复检退货，以及签发 SCAR 后供方几小时响应、几天交 8D 报告？",
+      "required_evidence": [
+        {
+          "filename": "qc_spec_drivetrain_and_chassis.md",
+          "keywords": ["加严双倍抽检", "整批退货"]
+        },
+        {
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "keywords": ["24 小时", "7 个工作日", "8D"]
+        }
+      ]
+    },
+    {
+      "id": "MH-04",
+      "split": "dev",
+      "category": "multi_hop",
+      "query": "如果发现某家供应商伪造检测报告并向采购员行贿，按 2026 制度与 SOP 会怎么列入黑名单、冻结或永久拉黑，并按什么倍数索赔？",
+      "required_evidence": [
+        {
+          "filename": "procurement_policy_v2026_active.md",
+          "keywords": ["黑名单", "12 个月"]
+        },
+        {
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "keywords": ["10 倍", "20%"]
+        }
+      ]
+    },
+    {
+      "id": "MH-05",
+      "split": "test",
+      "category": "multi_hop",
+      "query": "准备向新准入的 B 级供应商下单 8 万元的 ECU-250-EFI 电喷控制器（首次批量），除了双签和比价单外还需哪个部门会签？ECU 防水等级是什么？首单最多能预付多少定金？",
+      "required_evidence": [
+        {
+          "filename": "procurement_policy_v2026_active.md",
+          "keywords": ["PQE", "PPAP"]
+        },
+        {
+          "filename": "qc_spec_electrical_and_efi.md",
+          "keywords": ["ECU-250-EFI", "IP67"]
+        },
+        {
+          "filename": "supplier_contract_tier_bc.md",
+          "keywords": ["30% 定金", "月结 60 天"]
+        }
+      ]
+    },
+    {
+      "id": "MH-06",
+      "split": "test",
+      "category": "multi_hop",
+      "query": "总装线 BP-9045-PRO 刹车片库存告急预计 36 小时后停线，按 2026 规则能不能跳过三家比价直接向 A 级战略商急单采购？急单交期与事后复盘时限分别是多少？",
+      "required_evidence": [
+        {
+          "filename": "procurement_policy_v2026_active.md",
+          "keywords": ["48 小时", "3 个工作日"]
+        },
+        {
+          "filename": "supplier_contract_tier_a.md",
+          "keywords": ["5 个工作日"]
+        }
+      ]
+    },
+    {
+      "id": "MH-07",
+      "split": "test",
+      "category": "multi_hop",
+      "query": "新开发一款定制锻造卡钳模具（对应 BC-400-CNC），供方垫资开模满多少套后分摊费取消、必须通过哪三级试模和 PPAP 什么等级验收、成品耐压测试标准是多少？",
+      "required_evidence": [
+        {
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "keywords": ["50,000 套", "PPAP 三级", "1.33"]
+        },
+        {
+          "filename": "qc_spec_braking_system.md",
+          "keywords": ["BC-400-CNC", "18.0 MPa"]
+        }
+      ]
+    },
+    {
+      "id": "MH-08",
+      "split": "test",
+      "category": "multi_hop",
+      "query": "供应商季度综合绩效评分的 Q/C/D/S 四项权重各是多少？拿到 92 分评为 A 级后，年度采购满 600 万元可以享受多少返利？",
+      "required_evidence": [
+        {
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "keywords": ["40%", "25%", "20%", "15%"]
+        },
+        {
+          "filename": "supplier_contract_tier_a.md",
+          "keywords": ["500 万元", "3%"]
+        }
+      ]
+    },
+    {
+      "id": "MH-09",
+      "split": "test",
+      "category": "multi_hop",
+      "query": "一家 B 级供应商交付的 FK-41-USD 倒置前减震器在 IQC 抽检中发现油封渗油，能否申请 MRB 让步接收？如果不允许，供方须在几个工作日内免费换货以及该安全件质保期是多久？",
+      "required_evidence": [
+        {
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "keywords": ["严禁发起 MRB 特采"]
+        },
+        {
+          "filename": "sop_iqc_scar_and_tooling.md",
+          "keywords": ["5 个工作日", "免费"]
+        },
+        {
+          "filename": "supplier_contract_tier_bc.md",
+          "keywords": ["18 个月", "20,000 公里"]
+        }
+      ]
+    },
+    {
+      "id": "MH-10",
+      "split": "test",
+      "category": "multi_hop",
+      "query": "某 C 级供应商交的 HL-LED-65W 大灯在冷热冲击测试后起雾不合格，而且本批货还逾期了 12 天：按规范起雾测试的温区循环要求是什么，我方能否单方解除这笔订单？",
+      "required_evidence": [
+        {
+          "filename": "qc_spec_electrical_and_efi.md",
+          "keywords": ["-40℃ 至 +80℃", "20 个循环"]
+        },
+        {
+          "filename": "supplier_contract_tier_bc.md",
+          "keywords": ["10 天", "单方书面解除"]
+        }
+      ]
+    },
+
+    {
+      "id": "UA-01",
+      "split": "dev",
+      "category": "unanswerable",
+      "query": "公司总部员工食堂的午餐餐补标准和加班打车报销额度是多少？",
+      "required_evidence": []
+    },
+    {
+      "id": "UA-02",
+      "split": "dev",
+      "category": "unanswerable",
+      "query": "航空发动机涡轮增压器 TB-900-TURBO 的耐高温叶片蠕变验收国标是什么？",
+      "required_evidence": []
+    },
+    {
+      "id": "UA-03",
+      "split": "test",
+      "category": "unanswerable",
+      "query": "新能源汽车 800V 碳化硅逆变器模块 INV-800-SIC 的绝缘耐压测试规范是多少？",
+      "required_evidence": []
+    },
+    {
+      "id": "UA-04",
+      "split": "test",
+      "category": "unanswerable",
+      "query": "研发部员工年度年假天数、病假扣薪比例以及公积金缴存基数怎么算？",
+      "required_evidence": []
+    },
+    {
+      "id": "UA-05",
+      "split": "test",
+      "category": "unanswerable",
+      "query": "欧洲海运集装箱滞港费（Demurrage）与德国汉堡港清关关税税率表在哪里查？",
+      "required_evidence": []
+    },
+    {
+      "id": "UA-06",
+      "split": "test",
+      "category": "unanswerable",
+      "query": "摩托车智能车机安卓大屏 DASH-TFT-10 的蓝牙 5.3 射频认证和 CarPlay 授权费是多少？",
+      "required_evidence": []
+    }
+  ]
+}
