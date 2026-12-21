@@ -1,0 +1,221 @@
+{
+  "split": "dev",
+  "n_samples": 80,
+  "policy_path": "src/agent/router_policy.json",
+  "policy_version": "gen2-llm_r2_skip1",
+  "results": {
+    "semantic": {
+      "mode": "semantic",
+      "policy_version": "gen2-llm_r2_skip1",
+      "embedding_model": "BAAI/bge-m3",
+      "cascade_model": null,
+      "metrics": {
+        "all": {
+          "n": 80,
+          "tp": 40,
+          "tn": 38,
+          "fp": 2,
+          "fn": 0,
+          "label_agreement": 0.975,
+          "wilson95_ref": [
+            0.91335,
+            0.99312
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.05,
+          "review_precision": 0.95238,
+          "zone_counts": {
+            "rule_skip": 15,
+            "high_skip": 23,
+            "grey_conservative": 3,
+            "rule_review": 12,
+            "high_review": 27
+          },
+          "llm_cascade_calls": 0,
+          "llm_cascade_rate_on_ambiguous": 0.0,
+          "llm_saved_rate_on_ambiguous": 1.0,
+          "matrix_p50_ms": 0.07,
+          "matrix_p95_ms": 0.08,
+          "cascade_live_p50_ms": null,
+          "cascade_live_p95_ms": null
+        },
+        "ambiguous": {
+          "n": 53,
+          "tp": 28,
+          "tn": 23,
+          "fp": 2,
+          "fn": 0,
+          "label_agreement": 0.96226,
+          "wilson95_ref": [
+            0.87245,
+            0.98959
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.08,
+          "review_precision": 0.93333,
+          "zone_counts": {
+            "high_skip": 23,
+            "grey_conservative": 3,
+            "high_review": 27
+          },
+          "llm_cascade_calls": 0,
+          "llm_cascade_rate_on_ambiguous": 0.0,
+          "llm_saved_rate_on_ambiguous": 1.0,
+          "matrix_p50_ms": 0.07,
+          "matrix_p95_ms": 0.08,
+          "cascade_live_p50_ms": null,
+          "cascade_live_p95_ms": null
+        },
+        "rule": {
+          "n": 27,
+          "tp": 12,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0,
+          "label_agreement": 1.0,
+          "wilson95_ref": [
+            0.87544,
+            1.0
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.0,
+          "review_precision": 1.0,
+          "zone_counts": {
+            "rule_skip": 15,
+            "rule_review": 12
+          },
+          "llm_cascade_calls": 0,
+          "llm_cascade_rate_on_ambiguous": null,
+          "llm_saved_rate_on_ambiguous": null,
+          "matrix_p50_ms": null,
+          "matrix_p95_ms": null,
+          "cascade_live_p50_ms": null,
+          "cascade_live_p95_ms": null
+        }
+      },
+      "errors": [
+        {
+          "id": "skip-plain_translation-4",
+          "family": "plain_translation",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0003,
+          "score_review": 0.5763,
+          "score_skip": 0.5765,
+          "latest_human": "把supplier这个词译成中文",
+          "reason": "语义灰色地带保守审查 (margin=-0.000)",
+          "top_review_anchor": "分析本月采购成本、对比多家供应商并生成图表或导出报表",
+          "top_skip_anchor": "把这段英文翻译成中文，或者把这句话改写得更礼貌简洁一点"
+        },
+        {
+          "id": "skip-short_rewrite-3",
+          "family": "short_rewrite",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0033,
+          "score_review": 0.6218,
+          "score_skip": 0.6251,
+          "latest_human": "帮我润色这句：资料已收到",
+          "reason": "语义灰色地带保守审查 (margin=-0.003)",
+          "top_review_anchor": "[有未完成待办] 好的，继续把刚才未完成的采购任务做完",
+          "top_skip_anchor": "你好，早上好，谢谢你的帮助，再见"
+        }
+      ]
+    },
+    "tiered": {
+      "mode": "tiered",
+      "policy_version": "gen2-llm_r2_skip1",
+      "embedding_model": "BAAI/bge-m3",
+      "cascade_model": "Qwen/Qwen2.5-7B-Instruct",
+      "metrics": {
+        "all": {
+          "n": 80,
+          "tp": 40,
+          "tn": 40,
+          "fp": 0,
+          "fn": 0,
+          "label_agreement": 1.0,
+          "wilson95_ref": [
+            0.95418,
+            1.0
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.0,
+          "review_precision": 1.0,
+          "zone_counts": {
+            "rule_skip": 15,
+            "high_skip": 23,
+            "grey_cascade": 3,
+            "rule_review": 12,
+            "high_review": 27
+          },
+          "llm_cascade_calls": 3,
+          "llm_cascade_rate_on_ambiguous": 0.0566,
+          "llm_saved_rate_on_ambiguous": 0.9434,
+          "matrix_p50_ms": 0.08,
+          "matrix_p95_ms": 0.09,
+          "cascade_live_p50_ms": 13273.25,
+          "cascade_live_p95_ms": 16079.31
+        },
+        "ambiguous": {
+          "n": 53,
+          "tp": 28,
+          "tn": 25,
+          "fp": 0,
+          "fn": 0,
+          "label_agreement": 1.0,
+          "wilson95_ref": [
+            0.93242,
+            1.0
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.0,
+          "review_precision": 1.0,
+          "zone_counts": {
+            "high_skip": 23,
+            "grey_cascade": 3,
+            "high_review": 27
+          },
+          "llm_cascade_calls": 3,
+          "llm_cascade_rate_on_ambiguous": 0.0566,
+          "llm_saved_rate_on_ambiguous": 0.9434,
+          "matrix_p50_ms": 0.08,
+          "matrix_p95_ms": 0.09,
+          "cascade_live_p50_ms": 13273.25,
+          "cascade_live_p95_ms": 16079.31
+        },
+        "rule": {
+          "n": 27,
+          "tp": 12,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0,
+          "label_agreement": 1.0,
+          "wilson95_ref": [
+            0.87544,
+            1.0
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.0,
+          "review_precision": 1.0,
+          "zone_counts": {
+            "rule_skip": 15,
+            "rule_review": 12
+          },
+          "llm_cascade_calls": 0,
+          "llm_cascade_rate_on_ambiguous": null,
+          "llm_saved_rate_on_ambiguous": null,
+          "matrix_p50_ms": null,
+          "matrix_p95_ms": null,
+          "cascade_live_p50_ms": null,
+          "cascade_live_p95_ms": null
+        }
+      },
+      "errors": []
+    }
+  }
+}

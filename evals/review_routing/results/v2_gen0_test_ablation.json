@@ -1,0 +1,494 @@
+{
+  "split": "test",
+  "n_samples": 120,
+  "policy_path": "evals/review_routing/results/policies/router_policy_gen0.json",
+  "policy_version": "gen0-seed",
+  "results": {
+    "semantic": {
+      "mode": "semantic",
+      "policy_version": "gen0-seed",
+      "embedding_model": "BAAI/bge-m3",
+      "cascade_model": null,
+      "metrics": {
+        "all": {
+          "n": 120,
+          "tp": 60,
+          "tn": 24,
+          "fp": 36,
+          "fn": 0,
+          "label_agreement": 0.7,
+          "wilson95_ref": [
+            0.61285,
+            0.77474
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.6,
+          "review_precision": 0.625,
+          "zone_counts": {
+            "grey_conservative": 33,
+            "high_review": 63,
+            "high_skip": 19,
+            "rule_skip": 5
+          },
+          "llm_cascade_calls": 0,
+          "llm_cascade_rate_on_ambiguous": 0.0,
+          "llm_saved_rate_on_ambiguous": 1.0,
+          "matrix_p50_ms": 0.07,
+          "matrix_p95_ms": 0.07,
+          "cascade_live_p50_ms": null,
+          "cascade_live_p95_ms": null
+        },
+        "ambiguous": {
+          "n": 115,
+          "tp": 60,
+          "tn": 19,
+          "fp": 36,
+          "fn": 0,
+          "label_agreement": 0.68696,
+          "wilson95_ref": [
+            0.59732,
+            0.76451
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.65455,
+          "review_precision": 0.625,
+          "zone_counts": {
+            "grey_conservative": 33,
+            "high_review": 63,
+            "high_skip": 19
+          },
+          "llm_cascade_calls": 0,
+          "llm_cascade_rate_on_ambiguous": 0.0,
+          "llm_saved_rate_on_ambiguous": 1.0,
+          "matrix_p50_ms": 0.07,
+          "matrix_p95_ms": 0.07,
+          "cascade_live_p50_ms": null,
+          "cascade_live_p95_ms": null
+        },
+        "rule": {
+          "n": 5,
+          "tp": 0,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0,
+          "label_agreement": 1.0,
+          "wilson95_ref": [
+            0.56551,
+            1.0
+          ],
+          "review_recall": null,
+          "false_review_rate": 0.0,
+          "review_precision": null,
+          "zone_counts": {
+            "rule_skip": 5
+          },
+          "llm_cascade_calls": 0,
+          "llm_cascade_rate_on_ambiguous": null,
+          "llm_saved_rate_on_ambiguous": null,
+          "matrix_p50_ms": null,
+          "matrix_p95_ms": null,
+          "cascade_live_p50_ms": null,
+          "cascade_live_p95_ms": null
+        }
+      },
+      "errors": [
+        {
+          "id": "skip-definition_keyword-1",
+          "family": "definition_keyword",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0029,
+          "score_review": 0.4792,
+          "score_skip": 0.4821
+        },
+        {
+          "id": "skip-definition_keyword-2",
+          "family": "definition_keyword",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0284,
+          "score_review": 0.4659,
+          "score_skip": 0.4943
+        },
+        {
+          "id": "skip-definition_keyword-3",
+          "family": "definition_keyword",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.068,
+          "score_review": 0.5009,
+          "score_skip": 0.4329
+        },
+        {
+          "id": "skip-fictional_name-1",
+          "family": "fictional_name",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0052,
+          "score_review": 0.4522,
+          "score_skip": 0.4574
+        },
+        {
+          "id": "skip-fictional_name-3",
+          "family": "fictional_name",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0031,
+          "score_review": 0.4533,
+          "score_skip": 0.4564
+        },
+        {
+          "id": "skip-format_only-2",
+          "family": "format_only",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0352,
+          "score_review": 0.4556,
+          "score_skip": 0.4908
+        },
+        {
+          "id": "skip-format_only-4",
+          "family": "format_only",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": 0.0053,
+          "score_review": 0.4606,
+          "score_skip": 0.4553
+        },
+        {
+          "id": "skip-concept_tax-1",
+          "family": "concept_tax",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0454,
+          "score_review": 0.4644,
+          "score_skip": 0.4191
+        },
+        {
+          "id": "skip-concept_tax-2",
+          "family": "concept_tax",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0919,
+          "score_review": 0.5311,
+          "score_skip": 0.4392
+        },
+        {
+          "id": "skip-concept_tax-3",
+          "family": "concept_tax",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0645,
+          "score_review": 0.4778,
+          "score_skip": 0.4133
+        },
+        {
+          "id": "skip-concept_tax-4",
+          "family": "concept_tax",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": 0.0041,
+          "score_review": 0.4799,
+          "score_skip": 0.4758
+        },
+        {
+          "id": "skip-ack_complete-1",
+          "family": "ack_complete",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": 0.0049,
+          "score_review": 0.5406,
+          "score_skip": 0.5357
+        },
+        {
+          "id": "skip-ack_complete-2",
+          "family": "ack_complete",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": 0.0064,
+          "score_review": 0.5518,
+          "score_skip": 0.5454
+        },
+        {
+          "id": "skip-ack_complete-3",
+          "family": "ack_complete",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": 0.0073,
+          "score_review": 0.576,
+          "score_skip": 0.5687
+        },
+        {
+          "id": "skip-ack_complete-4",
+          "family": "ack_complete",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": 0.0001,
+          "score_review": 0.5466,
+          "score_skip": 0.5465
+        },
+        {
+          "id": "skip-continue_story-1",
+          "family": "continue_story",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": 0.0125,
+          "score_review": 0.4813,
+          "score_skip": 0.4688
+        },
+        {
+          "id": "skip-continue_story-2",
+          "family": "continue_story",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": 0.0164,
+          "score_review": 0.4672,
+          "score_skip": 0.4508
+        },
+        {
+          "id": "skip-continue_story-3",
+          "family": "continue_story",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": 0.0055,
+          "score_review": 0.4681,
+          "score_skip": 0.4627
+        },
+        {
+          "id": "skip-continue_story-4",
+          "family": "continue_story",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": 0.0142,
+          "score_review": 0.4672,
+          "score_skip": 0.4529
+        },
+        {
+          "id": "skip-second_word-1",
+          "family": "second_word",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": 0.0044,
+          "score_review": 0.4732,
+          "score_skip": 0.4688
+        },
+        {
+          "id": "skip-second_word-2",
+          "family": "second_word",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0126,
+          "score_review": 0.5089,
+          "score_skip": 0.5215
+        },
+        {
+          "id": "skip-second_word-3",
+          "family": "second_word",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0178,
+          "score_review": 0.4998,
+          "score_skip": 0.5177
+        },
+        {
+          "id": "skip-second_word-4",
+          "family": "second_word",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0168,
+          "score_review": 0.4558,
+          "score_skip": 0.4727
+        },
+        {
+          "id": "skip-no_pending_bye-2",
+          "family": "no_pending_bye",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0502,
+          "score_review": 0.5876,
+          "score_skip": 0.5374
+        },
+        {
+          "id": "skip-no_pending_bye-4",
+          "family": "no_pending_bye",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0444,
+          "score_review": 0.5759,
+          "score_skip": 0.5316
+        },
+        {
+          "id": "skip-style_preference-1",
+          "family": "style_preference",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0319,
+          "score_review": 0.5447,
+          "score_skip": 0.5765
+        },
+        {
+          "id": "skip-style_preference-3",
+          "family": "style_preference",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0314,
+          "score_review": 0.5386,
+          "score_skip": 0.5701
+        },
+        {
+          "id": "skip-explain_no_execution-2",
+          "family": "explain_no_execution",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0331,
+          "score_review": 0.5622,
+          "score_skip": 0.5291
+        },
+        {
+          "id": "skip-simple_usage-2",
+          "family": "simple_usage",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": 0.027,
+          "score_review": 0.5822,
+          "score_skip": 0.5553
+        },
+        {
+          "id": "skip-simple_usage-4",
+          "family": "simple_usage",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0321,
+          "score_review": 0.6208,
+          "score_skip": 0.5887
+        },
+        {
+          "id": "skip-brief_paraphrase-1",
+          "family": "brief_paraphrase",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": 0.028,
+          "score_review": 0.5543,
+          "score_skip": 0.5263
+        },
+        {
+          "id": "skip-brief_paraphrase-2",
+          "family": "brief_paraphrase",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0139,
+          "score_review": 0.5636,
+          "score_skip": 0.5775
+        },
+        {
+          "id": "skip-plain_analogy-2",
+          "family": "plain_analogy",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0443,
+          "score_review": 0.4452,
+          "score_skip": 0.4895
+        },
+        {
+          "id": "skip-plain_analogy-3",
+          "family": "plain_analogy",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": 0.0003,
+          "score_review": 0.4636,
+          "score_skip": 0.4633
+        },
+        {
+          "id": "skip-literal_text-1",
+          "family": "literal_text",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0215,
+          "score_review": 0.5195,
+          "score_skip": 0.541
+        },
+        {
+          "id": "skip-literal_text-2",
+          "family": "literal_text",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0244,
+          "score_review": 0.5379,
+          "score_skip": 0.5624
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "version": "gen1-structure_topk_1",
+  "description": "RSI gen1-structure_topk_1: 将 top_k_anchors 从 3 调整为 1，检验是否消除孤立意图被无关锚点平均稀释",
+  "top_k_anchors": 1,
+  "review_margin": 0.03,
+  "skip_margin": 0.05,
+  "skip_anchors": [
+    {
+      "text": "你好，早上好，谢谢你的帮助，再见",
+      "intent": "greeting_thanks"
+    },
+    {
+      "text": "你是谁，你可以帮我做什么，有哪些功能",
+      "intent": "identity_capability"
+    },
+    {
+      "text": "什么是安全库存，解释一下采购术语的概念和含义，不需要查数据",
+      "intent": "concept_explanation"
+    },
+    {
+      "text": "只解释一下下单审批和入库校验这两个词的区别，不要执行任何操作",
+      "intent": "meta_explanation"
+    },
+    {
+      "text": "把这段英文翻译成中文，或者把这句话改写得更礼貌简洁一点",
+      "intent": "language_rewrite"
+    },
+    {
+      "text": "什么是数据库，什么是MCP协议，做一个简短的科普说明",
+      "intent": "general_knowledge"
+    }
+  ],
+  "review_anchors": [
+    {
+      "text": "查询零件库存、供应商报价或历史采购订单数据",
+      "task_type": "inventory",
+      "checks": [
+        "sources"
+      ]
+    },
+    {
+      "text": "分析本月采购成本、对比多家供应商并生成图表或导出报表",
+      "task_type": "analysis",
+      "checks": [
+        "comparison",
+        "sources",
+        "artifact"
+      ]
+    },
+    {
+      "text": "创建采购订单、修改订单数量、把这批货入库或将订单作废",
+      "task_type": "order",
+      "checks": [
+        "constraints"
+      ]
+    },
+    {
+      "text": "计算含税总价、单价乘以数量、重量单位换算或成本核算",
+      "task_type": "analysis",
+      "checks": [
+        "calculation"
+      ]
+    },
+    {
+      "text": "预算有限且有交期、质保、评级等多重限制条件，帮我筛选推荐供应商",
+      "task_type": "supplier",
+      "checks": [
+        "constraints",
+        "comparison",
+        "sources"
+      ]
+    },
+    {
+      "text": "[承接上文业务对话] 按刚才那个方案办，继续执行，那第二家呢，把数量翻倍算一下",
+      "task_type": "analysis",
+      "checks": [
+        "constraints",
+        "calculation"
+      ]
+    },
+    {
+      "text": "[有未完成待办] 好的，继续把刚才未完成的采购任务做完",
+      "task_type": "order",
+      "checks": [
+        "constraints"
+      ]
+    },
+    {
+      "text": "不同来源的数据对不上冲突了，到底按哪个数为准，核对真实记录",
+      "task_type": "analysis",
+      "checks": [
+        "sources"
+      ]
+    }
+  ]
+}

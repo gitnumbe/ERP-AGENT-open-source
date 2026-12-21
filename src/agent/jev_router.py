@@ -125,7 +125,25 @@ def build_review_router(options):
     if provider == "jev":
         return JevRouter(model=get_env("TYPESAFE_MODEL", "jev-latest"), timeout=timeout,
                          min_confidence=options.get("jev_min_confidence", 0.0))
+    if provider in {"semantic", "tiered"}:
+        from .rag.config import RAGConfig
+        from .semantic_router import OpenAICompatCascadeLLM, SemanticReviewRouter
+
+        cascade = None
+        if provider == "tiered":
+            rag_cfg = RAGConfig.from_env()
+            api_base = get_env("ROUTER_CASCADE_API_BASE", rag_cfg.embedding_api_base)
+            api_key = get_env("ROUTER_CASCADE_API_KEY", rag_cfg.embedding_api_key)
+            cascade_model = get_env("ROUTER_CASCADE_MODEL", "Qwen/Qwen2.5-7B-Instruct")
+            if api_base and api_key:
+                cascade = OpenAICompatCascadeLLM(
+                    base_url=api_base,
+                    api_key=api_key,
+                    model_name=cascade_model,
+                    timeout=timeout,
+                )
+        return SemanticReviewRouter(cascade_llm=cascade)
     if provider != "deepseek":
-        raise ValueError("REVIEW_ROUTER_PROVIDER must be deepseek or jev")
+        raise ValueError("REVIEW_ROUTER_PROVIDER must be deepseek, jev, semantic, or tiered")
     from .config import get_llm
     return get_llm(thinking=False, timeout=timeout, max_retries=0, max_tokens=400)

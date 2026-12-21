@@ -16,13 +16,41 @@ LLM_MAX_TOKENS = 4096
 LLM_REASONING_EFFORT = get_env("LLM_REASONING_EFFORT", "high")
 
 
-def get_llm(*, thinking: bool = True, timeout: float | None = None,
-            max_retries: int = 2, max_tokens: int = LLM_MAX_TOKENS) -> ChatDeepSeek:
-    """获取 DeepSeek 模型实例。
+_GATEWAY_INSTANCE = None
 
-    主 Agent 使用思考模式；需要强制结构化输出的内部评审器使用
-    非思考模式，避免 DeepSeek 拒绝 ``tool_choice`` 参数。
+
+def env_flag(key: str, default: bool = False) -> bool:
+    """读取布尔环境变量。未设置时使用 default，空字符串不当成 true。"""
+    raw = os.getenv(key)
+    if raw is None or raw.strip() == "":
+        return default
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
+def get_llm_gateway(*, reset: bool = False):
+    """获取进程级多供应商熔断网关单例（按需初始化）。"""
+    global _GATEWAY_INSTANCE
+    if reset or _GATEWAY_INSTANCE is None:
+        from .llm_gateway import MultiProviderLLMGateway
+
+        _GATEWAY_INSTANCE = MultiProviderLLMGateway.from_env()
+    return _GATEWAY_INSTANCE
+
+
+def get_tiered_llm(tier: str = "reasoning"):
+    """按任务层级获取网关代理模型：reasoning（深推理）或 fast（快路由/评审）。"""
+    return get_llm_gateway().get_model(tier=tier)
+
+
+def get_llm(*, thinking: bool = True, timeout: float | None = None,
+            max_retries: int = 2, max_tokens: int = LLM_MAX_TOKENS):
+    """获取模型实例。
+
+    默认保持 100% 向后兼容返回 ChatDeepSeek；当 LLM_GATEWAY_ENABLED=true 时
+    透明切换为多供应商熔断网关（支持主备切换与三态熔断）。
     """
+    if env_flag("LLM_GATEWAY_ENABLED", False):
+        return get_tiered_llm(tier="reasoning" if thinking else "fast")
     common_kwargs = {
         "model": LLM_MODEL,
         "base_url": LLM_BASE_URL,
@@ -66,14 +94,6 @@ SANDBOX_MAINTENANCE_INTERVAL_SECONDS = get_env_int(
 SANDBOX_HEALTH_CHECK_INTERVAL_SECONDS = get_env_int(
     "SANDBOX_HEALTH_CHECK_INTERVAL_SECONDS", 30
 )
-
-
-def env_flag(key: str, default: bool = False) -> bool:
-    """读取布尔环境变量。未设置时使用 default，空字符串不当成 true。"""
-    raw = os.getenv(key)
-    if raw is None or raw.strip() == "":
-        return default
-    return raw.strip().lower() in {"1", "true", "yes", "on"}
 
 
 def sandbox_backend_mode() -> str:

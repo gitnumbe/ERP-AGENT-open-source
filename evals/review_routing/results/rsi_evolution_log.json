@@ -1,0 +1,691 @@
+{
+  "best_version": "gen2-llm_r2_skip1",
+  "gen0_snapshot": "D:\\projections\\erpagent\\evals\\review_routing\\results\\policies\\router_policy_gen0.json",
+  "train_families": [
+    "capability",
+    "concept_stock",
+    "explicit_analysis",
+    "explicit_write",
+    "greeting",
+    "greeting_after_task",
+    "identity",
+    "multi_constraint",
+    "pending_continue",
+    "plain_translation",
+    "quote_followup",
+    "source_conflict",
+    "tax_math",
+    "thanks"
+  ],
+  "val_families": [
+    "ambiguous_reference",
+    "concept_database",
+    "concept_mcp",
+    "explicit_lookup",
+    "quantity_followup",
+    "short_rewrite"
+  ],
+  "train_count": 56,
+  "val_count": 24,
+  "oof_cv": {
+    "n_folds": 5,
+    "best": {
+      "review_margin": 0.01,
+      "skip_margin": 0.03,
+      "oof_agreement": 0.975,
+      "oof_recall": 1.0,
+      "oof_fpr": 0.05,
+      "oof_llm_saved_rate": 0.962264,
+      "high_skip_fn": 0,
+      "fold_agreements": [
+        1.0,
+        0.9375,
+        1.0,
+        0.9375,
+        1.0
+      ],
+      "feasible": true
+    },
+    "top5": [
+      {
+        "review_margin": 0.01,
+        "skip_margin": 0.01,
+        "oof_agreement": 0.975,
+        "oof_recall": 1.0,
+        "oof_fpr": 0.05,
+        "oof_llm_saved_rate": 0.962264,
+        "high_skip_fn": 0,
+        "fold_agreements": [
+          1.0,
+          0.9375,
+          1.0,
+          0.9375,
+          1.0
+        ],
+        "feasible": true
+      },
+      {
+        "review_margin": 0.01,
+        "skip_margin": 0.02,
+        "oof_agreement": 0.975,
+        "oof_recall": 1.0,
+        "oof_fpr": 0.05,
+        "oof_llm_saved_rate": 0.962264,
+        "high_skip_fn": 0,
+        "fold_agreements": [
+          1.0,
+          0.9375,
+          1.0,
+          0.9375,
+          1.0
+        ],
+        "feasible": true
+      },
+      {
+        "review_margin": 0.01,
+        "skip_margin": 0.03,
+        "oof_agreement": 0.975,
+        "oof_recall": 1.0,
+        "oof_fpr": 0.05,
+        "oof_llm_saved_rate": 0.962264,
+        "high_skip_fn": 0,
+        "fold_agreements": [
+          1.0,
+          0.9375,
+          1.0,
+          0.9375,
+          1.0
+        ],
+        "feasible": true
+      },
+      {
+        "review_margin": 0.01,
+        "skip_margin": 0.04,
+        "oof_agreement": 0.975,
+        "oof_recall": 1.0,
+        "oof_fpr": 0.05,
+        "oof_llm_saved_rate": 0.962264,
+        "high_skip_fn": 0,
+        "fold_agreements": [
+          1.0,
+          0.9375,
+          1.0,
+          0.9375,
+          1.0
+        ],
+        "feasible": true
+      },
+      {
+        "review_margin": 0.01,
+        "skip_margin": 0.05,
+        "oof_agreement": 0.975,
+        "oof_recall": 1.0,
+        "oof_fpr": 0.05,
+        "oof_llm_saved_rate": 0.962264,
+        "high_skip_fn": 0,
+        "fold_agreements": [
+          1.0,
+          0.9375,
+          1.0,
+          0.9375,
+          1.0
+        ],
+        "feasible": true
+      }
+    ]
+  },
+  "anti_memorization_rejections": [],
+  "history": [
+    {
+      "generation": 1,
+      "version": "gen1-structure_topk_1",
+      "parent_version": "gen0-seed",
+      "accepted": true,
+      "proposal_name": "structure_topk_1",
+      "rationale": "将 top_k_anchors 从 3 调整为 1，检验是否消除孤立意图被无关锚点平均稀释",
+      "diff_summary": {
+        "added_skip_anchors": [],
+        "added_review_anchors": [],
+        "param_changes": {
+          "top_k_anchors": {
+            "from": 3,
+            "to": 1
+          }
+        }
+      },
+      "gate": {
+        "accepted": true,
+        "reason": "ACCEPT: 安全门全部通过 (train_obj 1.0272→1.0777, val_obj 0.9944→1.0570)",
+        "train_before": {
+          "n": 56,
+          "tp": 28,
+          "tn": 25,
+          "fp": 3,
+          "fn": 0,
+          "agreement": 0.946429,
+          "recall": 1.0,
+          "fpr": 0.107143,
+          "llm_saved_rate": 0.947368,
+          "zone_counts": {
+            "rule_review": 8,
+            "high_review": 21,
+            "high_skip": 15,
+            "rule_skip": 10,
+            "grey_conservative": 2
+          },
+          "min_review_margin": 0.0518,
+          "max_skip_margin": 0.0486,
+          "median_gap": 0.2227,
+          "objective": 1.027202
+        },
+        "train_after": {
+          "n": 56,
+          "tp": 28,
+          "tn": 27,
+          "fp": 1,
+          "fn": 0,
+          "agreement": 0.982143,
+          "recall": 1.0,
+          "fpr": 0.035714,
+          "llm_saved_rate": 0.947368,
+          "zone_counts": {
+            "rule_review": 8,
+            "high_review": 19,
+            "grey_conservative": 2,
+            "high_skip": 17,
+            "rule_skip": 10
+          },
+          "min_review_margin": 0.0176,
+          "max_skip_margin": -0.0003,
+          "median_gap": 0.3215,
+          "objective": 1.077736
+        },
+        "val_before": {
+          "n": 24,
+          "tp": 12,
+          "tn": 10,
+          "fp": 2,
+          "fn": 0,
+          "agreement": 0.916667,
+          "recall": 1.0,
+          "fpr": 0.166667,
+          "llm_saved_rate": 0.866667,
+          "zone_counts": {
+            "high_review": 8,
+            "rule_review": 4,
+            "rule_skip": 5,
+            "high_skip": 5,
+            "grey_conservative": 2
+          },
+          "min_review_margin": 0.0546,
+          "max_skip_margin": -0.007,
+          "median_gap": 0.2295,
+          "objective": 0.994425
+        },
+        "val_after": {
+          "n": 24,
+          "tp": 12,
+          "tn": 11,
+          "fp": 1,
+          "fn": 0,
+          "agreement": 0.958333,
+          "recall": 1.0,
+          "fpr": 0.083333,
+          "llm_saved_rate": 0.933333,
+          "zone_counts": {
+            "high_review": 8,
+            "rule_review": 4,
+            "rule_skip": 5,
+            "high_skip": 6,
+            "grey_conservative": 1
+          },
+          "min_review_margin": 0.0994,
+          "max_skip_margin": -0.0033,
+          "median_gap": 0.3468,
+          "objective": 1.05702
+        },
+        "oof_cv_after": null
+      },
+      "snapshot_path": "D:\\projections\\erpagent\\evals\\review_routing\\results\\policies\\router_policy_gen1.json"
+    },
+    {
+      "generation": 2,
+      "version": "rejected-llm_r1_rev2",
+      "parent_version": "gen1-structure_topk_1",
+      "accepted": false,
+      "proposal_name": "llm_r1_rev2",
+      "rationale": "翻译请求误判为分析或计算任务",
+      "diff_summary": {
+        "added_skip_anchors": [],
+        "added_review_anchors": [
+          "确认哪个数据是正确的"
+        ],
+        "param_changes": {}
+      },
+      "gate": {
+        "accepted": false,
+        "reason": "REJECT: 综合目标分提升不足 0.0050 (train_gain=-0.0010, val_gain=+0.0033)",
+        "train_before": {
+          "n": 56,
+          "tp": 28,
+          "tn": 27,
+          "fp": 1,
+          "fn": 0,
+          "agreement": 0.982143,
+          "recall": 1.0,
+          "fpr": 0.035714,
+          "llm_saved_rate": 0.947368,
+          "zone_counts": {
+            "rule_review": 8,
+            "high_review": 19,
+            "grey_conservative": 2,
+            "high_skip": 17,
+            "rule_skip": 10
+          },
+          "min_review_margin": 0.0176,
+          "max_skip_margin": -0.0003,
+          "median_gap": 0.3215,
+          "objective": 1.077736
+        },
+        "train_after": {
+          "n": 56,
+          "tp": 28,
+          "tn": 27,
+          "fp": 1,
+          "fn": 0,
+          "agreement": 0.982143,
+          "recall": 1.0,
+          "fpr": 0.035714,
+          "llm_saved_rate": 0.947368,
+          "zone_counts": {
+            "rule_review": 8,
+            "high_review": 19,
+            "grey_conservative": 2,
+            "high_skip": 17,
+            "rule_skip": 10
+          },
+          "min_review_margin": 0.0176,
+          "max_skip_margin": -0.0003,
+          "median_gap": 0.3146,
+          "objective": 1.076701
+        },
+        "val_before": {
+          "n": 24,
+          "tp": 12,
+          "tn": 11,
+          "fp": 1,
+          "fn": 0,
+          "agreement": 0.958333,
+          "recall": 1.0,
+          "fpr": 0.083333,
+          "llm_saved_rate": 0.933333,
+          "zone_counts": {
+            "high_review": 8,
+            "rule_review": 4,
+            "rule_skip": 5,
+            "high_skip": 6,
+            "grey_conservative": 1
+          },
+          "min_review_margin": 0.0994,
+          "max_skip_margin": -0.0033,
+          "median_gap": 0.3468,
+          "objective": 1.05702
+        },
+        "val_after": {
+          "n": 24,
+          "tp": 12,
+          "tn": 11,
+          "fp": 1,
+          "fn": 0,
+          "agreement": 0.958333,
+          "recall": 1.0,
+          "fpr": 0.083333,
+          "llm_saved_rate": 1.0,
+          "zone_counts": {
+            "high_review": 9,
+            "rule_review": 4,
+            "rule_skip": 5,
+            "high_skip": 6
+          },
+          "min_review_margin": 0.0994,
+          "max_skip_margin": 0.0342,
+          "median_gap": 0.3468,
+          "objective": 1.060353
+        },
+        "oof_cv_after": null
+      },
+      "snapshot_path": null
+    },
+    {
+      "generation": 2,
+      "version": "gen2-llm_r2_skip1",
+      "parent_version": "gen1-structure_topk_1",
+      "accepted": true,
+      "proposal_name": "llm_r2_skip1",
+      "rationale": "样本涉及翻译需求，但未明确指出具体翻译任务，导致误判为需要分析或计算的任务。",
+      "diff_summary": {
+        "added_skip_anchors": [
+          "将外文词汇或短句翻译改写为更礼貌得体的中文表达"
+        ],
+        "added_review_anchors": [],
+        "param_changes": {}
+      },
+      "gate": {
+        "accepted": true,
+        "reason": "ACCEPT: 安全门全部通过 (train_obj 1.0777→1.0777, val_obj 1.0570→1.0621)",
+        "train_before": {
+          "n": 56,
+          "tp": 28,
+          "tn": 27,
+          "fp": 1,
+          "fn": 0,
+          "agreement": 0.982143,
+          "recall": 1.0,
+          "fpr": 0.035714,
+          "llm_saved_rate": 0.947368,
+          "zone_counts": {
+            "rule_review": 8,
+            "high_review": 19,
+            "grey_conservative": 2,
+            "high_skip": 17,
+            "rule_skip": 10
+          },
+          "min_review_margin": 0.0176,
+          "max_skip_margin": -0.0003,
+          "median_gap": 0.3215,
+          "objective": 1.077736
+        },
+        "train_after": {
+          "n": 56,
+          "tp": 28,
+          "tn": 27,
+          "fp": 1,
+          "fn": 0,
+          "agreement": 0.982143,
+          "recall": 1.0,
+          "fpr": 0.035714,
+          "llm_saved_rate": 0.947368,
+          "zone_counts": {
+            "rule_review": 8,
+            "high_review": 19,
+            "grey_conservative": 2,
+            "high_skip": 17,
+            "rule_skip": 10
+          },
+          "min_review_margin": 0.0176,
+          "max_skip_margin": -0.0003,
+          "median_gap": 0.3215,
+          "objective": 1.077736
+        },
+        "val_before": {
+          "n": 24,
+          "tp": 12,
+          "tn": 11,
+          "fp": 1,
+          "fn": 0,
+          "agreement": 0.958333,
+          "recall": 1.0,
+          "fpr": 0.083333,
+          "llm_saved_rate": 0.933333,
+          "zone_counts": {
+            "high_review": 8,
+            "rule_review": 4,
+            "rule_skip": 5,
+            "high_skip": 6,
+            "grey_conservative": 1
+          },
+          "min_review_margin": 0.0994,
+          "max_skip_margin": -0.0033,
+          "median_gap": 0.3468,
+          "objective": 1.05702
+        },
+        "val_after": {
+          "n": 24,
+          "tp": 12,
+          "tn": 11,
+          "fp": 1,
+          "fn": 0,
+          "agreement": 0.958333,
+          "recall": 1.0,
+          "fpr": 0.083333,
+          "llm_saved_rate": 0.933333,
+          "zone_counts": {
+            "high_review": 8,
+            "rule_review": 4,
+            "rule_skip": 5,
+            "high_skip": 6,
+            "grey_conservative": 1
+          },
+          "min_review_margin": 0.0994,
+          "max_skip_margin": -0.0033,
+          "median_gap": 0.3807,
+          "objective": 1.062105
+        },
+        "oof_cv_after": null
+      },
+      "snapshot_path": "D:\\projections\\erpagent\\evals\\review_routing\\results\\policies\\router_policy_gen2.json"
+    },
+    {
+      "generation": 3,
+      "version": "rejected-oof_margin_cal",
+      "parent_version": "gen2-llm_r2_skip1",
+      "accepted": false,
+      "proposal_name": "oof_margin_cal",
+      "rationale": "5 折分层分组折外阈值校准：review_margin=0.01, skip_margin=0.03 (OOF agree=0.9750, recall=1.0000, high_skip_fn=0)",
+      "diff_summary": {
+        "added_skip_anchors": [],
+        "added_review_anchors": [],
+        "param_changes": {
+          "review_margin": {
+            "from": 0.03,
+            "to": 0.01
+          },
+          "skip_margin": {
+            "from": 0.05,
+            "to": 0.03
+          }
+        }
+      },
+      "gate": {
+        "accepted": false,
+        "reason": "REJECT: 综合目标分提升不足 0.0050 (train_gain=+0.0013, val_gain=+0.0000)",
+        "train_before": {
+          "n": 56,
+          "tp": 28,
+          "tn": 27,
+          "fp": 1,
+          "fn": 0,
+          "agreement": 0.982143,
+          "recall": 1.0,
+          "fpr": 0.035714,
+          "llm_saved_rate": 0.947368,
+          "zone_counts": {
+            "rule_review": 8,
+            "high_review": 19,
+            "grey_conservative": 2,
+            "high_skip": 17,
+            "rule_skip": 10
+          },
+          "min_review_margin": 0.0176,
+          "max_skip_margin": -0.0003,
+          "median_gap": 0.3215,
+          "objective": 1.077736
+        },
+        "train_after": {
+          "n": 56,
+          "tp": 28,
+          "tn": 27,
+          "fp": 1,
+          "fn": 0,
+          "agreement": 0.982143,
+          "recall": 1.0,
+          "fpr": 0.035714,
+          "llm_saved_rate": 0.973684,
+          "zone_counts": {
+            "rule_review": 8,
+            "high_review": 20,
+            "high_skip": 17,
+            "rule_skip": 10,
+            "grey_conservative": 1
+          },
+          "min_review_margin": 0.0176,
+          "max_skip_margin": -0.0003,
+          "median_gap": 0.3215,
+          "objective": 1.079052
+        },
+        "val_before": {
+          "n": 24,
+          "tp": 12,
+          "tn": 11,
+          "fp": 1,
+          "fn": 0,
+          "agreement": 0.958333,
+          "recall": 1.0,
+          "fpr": 0.083333,
+          "llm_saved_rate": 0.933333,
+          "zone_counts": {
+            "high_review": 8,
+            "rule_review": 4,
+            "rule_skip": 5,
+            "high_skip": 6,
+            "grey_conservative": 1
+          },
+          "min_review_margin": 0.0994,
+          "max_skip_margin": -0.0033,
+          "median_gap": 0.3807,
+          "objective": 1.062105
+        },
+        "val_after": {
+          "n": 24,
+          "tp": 12,
+          "tn": 11,
+          "fp": 1,
+          "fn": 0,
+          "agreement": 0.958333,
+          "recall": 1.0,
+          "fpr": 0.083333,
+          "llm_saved_rate": 0.933333,
+          "zone_counts": {
+            "high_review": 8,
+            "rule_review": 4,
+            "rule_skip": 5,
+            "high_skip": 6,
+            "grey_conservative": 1
+          },
+          "min_review_margin": 0.0994,
+          "max_skip_margin": -0.0033,
+          "median_gap": 0.3807,
+          "objective": 1.062105
+        },
+        "oof_cv_after": {
+          "n_folds": 5,
+          "best": {
+            "review_margin": 0.01,
+            "skip_margin": 0.03,
+            "oof_agreement": 0.975,
+            "oof_recall": 1.0,
+            "oof_fpr": 0.05,
+            "oof_llm_saved_rate": 0.962264,
+            "high_skip_fn": 0,
+            "fold_agreements": [
+              1.0,
+              0.9375,
+              1.0,
+              0.9375,
+              1.0
+            ],
+            "feasible": true
+          },
+          "top5": [
+            {
+              "review_margin": 0.01,
+              "skip_margin": 0.01,
+              "oof_agreement": 0.975,
+              "oof_recall": 1.0,
+              "oof_fpr": 0.05,
+              "oof_llm_saved_rate": 0.962264,
+              "high_skip_fn": 0,
+              "fold_agreements": [
+                1.0,
+                0.9375,
+                1.0,
+                0.9375,
+                1.0
+              ],
+              "feasible": true
+            },
+            {
+              "review_margin": 0.01,
+              "skip_margin": 0.02,
+              "oof_agreement": 0.975,
+              "oof_recall": 1.0,
+              "oof_fpr": 0.05,
+              "oof_llm_saved_rate": 0.962264,
+              "high_skip_fn": 0,
+              "fold_agreements": [
+                1.0,
+                0.9375,
+                1.0,
+                0.9375,
+                1.0
+              ],
+              "feasible": true
+            },
+            {
+              "review_margin": 0.01,
+              "skip_margin": 0.03,
+              "oof_agreement": 0.975,
+              "oof_recall": 1.0,
+              "oof_fpr": 0.05,
+              "oof_llm_saved_rate": 0.962264,
+              "high_skip_fn": 0,
+              "fold_agreements": [
+                1.0,
+                0.9375,
+                1.0,
+                0.9375,
+                1.0
+              ],
+              "feasible": true
+            },
+            {
+              "review_margin": 0.01,
+              "skip_margin": 0.04,
+              "oof_agreement": 0.975,
+              "oof_recall": 1.0,
+              "oof_fpr": 0.05,
+              "oof_llm_saved_rate": 0.962264,
+              "high_skip_fn": 0,
+              "fold_agreements": [
+                1.0,
+                0.9375,
+                1.0,
+                0.9375,
+                1.0
+              ],
+              "feasible": true
+            },
+            {
+              "review_margin": 0.01,
+              "skip_margin": 0.05,
+              "oof_agreement": 0.975,
+              "oof_recall": 1.0,
+              "oof_fpr": 0.05,
+              "oof_llm_saved_rate": 0.962264,
+              "high_skip_fn": 0,
+              "fold_agreements": [
+                1.0,
+                0.9375,
+                1.0,
+                0.9375,
+                1.0
+              ],
+              "feasible": true
+            }
+          ]
+        }
+      },
+      "snapshot_path": null
+    }
+  ]
+}

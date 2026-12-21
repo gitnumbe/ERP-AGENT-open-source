@@ -84,14 +84,20 @@ class ReviewPolicy:
         if options.get("strategy", "hybrid") == "rules":
             return ReviewRoute(decision="review" if should_use_grader(messages, self.config) else "skip", task_type=task, reason="兼容规则模式")
         pending = any(t.get("status") != "completed" for t in state.get("todos", []) if isinstance(t, dict))
-        if re.search(r"复核|审查|验收|下单|创建.*订单|修改.*订单|删除.*订单|入库|出库", text):
-            return ReviewRoute(decision="review", task_type=task, reason="明确评审或高风险业务动作")
+        # 先匹配纯问候与纯单一概念定义，避免“什么是下单？/什么是审查？”被下方关键词规则误杀
         if not pending and re.fullmatch(r"(?:你好|您好|嗨|hello|hi|谢谢|感谢|再见|你是谁)[！!。？?\s]*", text, re.I):
             return ReviewRoute(decision="skip", reason="独立问候或感谢")
         # Narrow exact concept grammar, not 'anything starting with 请解释'.
         if not pending and re.fullmatch(r"(?:什么是[\w]{1,12}|[\w]{1,12}是什么)[？?。\s]*", text):
             return ReviewRoute(decision="skip", reason="单一概念定义")
-        if re.search(r"查询|搜索|统计|分析|比较|对比|计算|生成|导出", text):
+        # 元解释/声明“不执行”的提问交给语义或模型路由器判断，避免被子串规则硬拦误审
+        is_meta_explain = bool(
+            re.search(r"不用执行|不要执行|不要查|不用查|仅解释|只解释|概念|含义|区别|是什么意思", text)
+            and not re.search(r"请查询|帮我查|帮我算|帮我分析|帮我下|请复核|请验收|立即创建|立即修改", text)
+        )
+        if not is_meta_explain and re.search(r"复核|审查|验收|下单|创建.*订单|修改.*订单|删除.*订单|入库|出库", text):
+            return ReviewRoute(decision="review", task_type=task, reason="明确评审或高风险业务动作")
+        if not is_meta_explain and re.search(r"查询|搜索|统计|分析|比较|对比|计算|生成|导出", text):
             return ReviewRoute(decision="review", task_type=task, reason="明确数据处理或交付请求", checks=["constraints", "sources"])
         return None
 

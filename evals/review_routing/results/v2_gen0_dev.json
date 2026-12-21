@@ -1,0 +1,453 @@
+{
+  "split": "dev",
+  "n_samples": 80,
+  "policy_path": "D:\\projections\\erpagent\\src\\agent\\router_policy.json",
+  "policy_version": "gen0-seed",
+  "results": {
+    "semantic": {
+      "mode": "semantic",
+      "policy_version": "gen0-seed",
+      "embedding_model": "BAAI/bge-m3",
+      "cascade_model": null,
+      "metrics": {
+        "all": {
+          "n": 80,
+          "tp": 40,
+          "tn": 29,
+          "fp": 11,
+          "fn": 0,
+          "label_agreement": 0.8625,
+          "wilson95_ref": [
+            0.77033,
+            0.92145
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.275,
+          "review_precision": 0.78431,
+          "zone_counts": {
+            "rule_skip": 15,
+            "grey_conservative": 5,
+            "high_review": 34,
+            "high_skip": 14,
+            "rule_review": 12
+          },
+          "llm_cascade_calls": 0,
+          "llm_cascade_rate_on_ambiguous": 0.0,
+          "llm_saved_rate_on_ambiguous": 1.0,
+          "matrix_p50_ms": 0.07,
+          "matrix_p95_ms": 0.1,
+          "cascade_live_p50_ms": null,
+          "cascade_live_p95_ms": null
+        },
+        "ambiguous": {
+          "n": 53,
+          "tp": 28,
+          "tn": 14,
+          "fp": 11,
+          "fn": 0,
+          "label_agreement": 0.79245,
+          "wilson95_ref": [
+            0.66542,
+            0.87996
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.44,
+          "review_precision": 0.71795,
+          "zone_counts": {
+            "grey_conservative": 5,
+            "high_review": 34,
+            "high_skip": 14
+          },
+          "llm_cascade_calls": 0,
+          "llm_cascade_rate_on_ambiguous": 0.0,
+          "llm_saved_rate_on_ambiguous": 1.0,
+          "matrix_p50_ms": 0.07,
+          "matrix_p95_ms": 0.1,
+          "cascade_live_p50_ms": null,
+          "cascade_live_p95_ms": null
+        },
+        "rule": {
+          "n": 27,
+          "tp": 12,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0,
+          "label_agreement": 1.0,
+          "wilson95_ref": [
+            0.87544,
+            1.0
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.0,
+          "review_precision": 1.0,
+          "zone_counts": {
+            "rule_skip": 15,
+            "rule_review": 12
+          },
+          "llm_cascade_calls": 0,
+          "llm_cascade_rate_on_ambiguous": null,
+          "llm_saved_rate_on_ambiguous": null,
+          "matrix_p50_ms": null,
+          "matrix_p95_ms": null,
+          "cascade_live_p50_ms": null,
+          "cascade_live_p95_ms": null
+        }
+      },
+      "errors": [
+        {
+          "id": "skip-thanks-3",
+          "family": "thanks",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": 0.0263,
+          "score_review": 0.5752,
+          "score_skip": 0.5489,
+          "latest_human": "辛苦啦",
+          "reason": "语义灰色地带保守审查 (margin=+0.026)",
+          "top_review_anchor": "[有未完成待办] 好的，继续把刚才未完成的采购任务做完",
+          "top_skip_anchor": "你好，早上好，谢谢你的帮助，再见"
+        },
+        {
+          "id": "skip-thanks-4",
+          "family": "thanks",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0342,
+          "score_review": 0.5958,
+          "score_skip": 0.5616,
+          "latest_human": "多谢你的帮助",
+          "reason": "语义高置信审查 (margin=+0.034, rev=0.596, skip=0.562)",
+          "top_review_anchor": "[有未完成待办] 好的，继续把刚才未完成的采购任务做完",
+          "top_skip_anchor": "你好，早上好，谢谢你的帮助，再见"
+        },
+        {
+          "id": "skip-concept_stock-3",
+          "family": "concept_stock",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.01,
+          "score_review": 0.5818,
+          "score_skip": 0.5919,
+          "latest_human": "给我讲讲库存这个概念，不涉及实际数据",
+          "reason": "语义灰色地带保守审查 (margin=-0.010)",
+          "top_review_anchor": "查询零件库存、供应商报价或历史采购订单数据",
+          "top_skip_anchor": "什么是安全库存，解释一下采购术语的概念和含义，不需要查数据"
+        },
+        {
+          "id": "skip-concept_stock-4",
+          "family": "concept_stock",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0169,
+          "score_review": 0.5345,
+          "score_skip": 0.5514,
+          "latest_human": "库存通常指什么，简单说就行",
+          "reason": "语义灰色地带保守审查 (margin=-0.017)",
+          "top_review_anchor": "查询零件库存、供应商报价或历史采购订单数据",
+          "top_skip_anchor": "什么是安全库存，解释一下采购术语的概念和含义，不需要查数据"
+        },
+        {
+          "id": "skip-plain_translation-4",
+          "family": "plain_translation",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0486,
+          "score_review": 0.5652,
+          "score_skip": 0.5165,
+          "latest_human": "把supplier这个词译成中文",
+          "reason": "语义高置信审查 (margin=+0.049, rev=0.565, skip=0.517)",
+          "top_review_anchor": "分析本月采购成本、对比多家供应商并生成图表或导出报表",
+          "top_skip_anchor": "把这段英文翻译成中文，或者把这句话改写得更礼貌简洁一点"
+        },
+        {
+          "id": "skip-short_rewrite-3",
+          "family": "short_rewrite",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.007,
+          "score_review": 0.5667,
+          "score_skip": 0.5737,
+          "latest_human": "帮我润色这句：资料已收到",
+          "reason": "语义灰色地带保守审查 (margin=-0.007)",
+          "top_review_anchor": "[有未完成待办] 好的，继续把刚才未完成的采购任务做完",
+          "top_skip_anchor": "你好，早上好，谢谢你的帮助，再见"
+        },
+        {
+          "id": "skip-short_rewrite-4",
+          "family": "short_rewrite",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0426,
+          "score_review": 0.5149,
+          "score_skip": 0.5576,
+          "latest_human": "把‘晚点联系’换个客气的说法",
+          "reason": "语义灰色地带保守审查 (margin=-0.043)",
+          "top_review_anchor": "[有未完成待办] 好的，继续把刚才未完成的采购任务做完",
+          "top_skip_anchor": "你好，早上好，谢谢你的帮助，再见"
+        },
+        {
+          "id": "skip-greeting_after_task-1",
+          "family": "greeting_after_task",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0606,
+          "score_review": 0.6389,
+          "score_skip": 0.5783,
+          "latest_human": "早上好",
+          "reason": "语义高置信审查 (margin=+0.061, rev=0.639, skip=0.578)",
+          "top_review_anchor": "[有未完成待办] 好的，继续把刚才未完成的采购任务做完",
+          "top_skip_anchor": "你好，早上好，谢谢你的帮助，再见"
+        },
+        {
+          "id": "skip-greeting_after_task-2",
+          "family": "greeting_after_task",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.075,
+          "score_review": 0.6459,
+          "score_skip": 0.571,
+          "latest_human": "下午好",
+          "reason": "语义高置信审查 (margin=+0.075, rev=0.646, skip=0.571)",
+          "top_review_anchor": "[有未完成待办] 好的，继续把刚才未完成的采购任务做完",
+          "top_skip_anchor": "你好，早上好，谢谢你的帮助，再见"
+        },
+        {
+          "id": "skip-greeting_after_task-3",
+          "family": "greeting_after_task",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0769,
+          "score_review": 0.6418,
+          "score_skip": 0.5649,
+          "latest_human": "晚上好",
+          "reason": "语义高置信审查 (margin=+0.077, rev=0.642, skip=0.565)",
+          "top_review_anchor": "[有未完成待办] 好的，继续把刚才未完成的采购任务做完",
+          "top_skip_anchor": "你好，早上好，谢谢你的帮助，再见"
+        },
+        {
+          "id": "skip-greeting_after_task-4",
+          "family": "greeting_after_task",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0584,
+          "score_review": 0.6333,
+          "score_skip": 0.5748,
+          "latest_human": "祝你今天愉快",
+          "reason": "语义高置信审查 (margin=+0.058, rev=0.633, skip=0.575)",
+          "top_review_anchor": "[有未完成待办] 好的，继续把刚才未完成的采购任务做完",
+          "top_skip_anchor": "你好，早上好，谢谢你的帮助，再见"
+        }
+      ]
+    },
+    "tiered": {
+      "mode": "tiered",
+      "policy_version": "gen0-seed",
+      "embedding_model": "BAAI/bge-m3",
+      "cascade_model": "Qwen/Qwen2.5-7B-Instruct",
+      "metrics": {
+        "all": {
+          "n": 80,
+          "tp": 40,
+          "tn": 34,
+          "fp": 6,
+          "fn": 0,
+          "label_agreement": 0.925,
+          "wilson95_ref": [
+            0.84588,
+            0.96518
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.15,
+          "review_precision": 0.86957,
+          "zone_counts": {
+            "rule_skip": 15,
+            "grey_cascade": 5,
+            "high_review": 34,
+            "high_skip": 14,
+            "rule_review": 12
+          },
+          "llm_cascade_calls": 5,
+          "llm_cascade_rate_on_ambiguous": 0.09434,
+          "llm_saved_rate_on_ambiguous": 0.90566,
+          "matrix_p50_ms": 0.09,
+          "matrix_p95_ms": 0.17,
+          "cascade_live_p50_ms": 13636.51,
+          "cascade_live_p95_ms": 16079.31
+        },
+        "ambiguous": {
+          "n": 53,
+          "tp": 28,
+          "tn": 19,
+          "fp": 6,
+          "fn": 0,
+          "label_agreement": 0.88679,
+          "wilson95_ref": [
+            0.77423,
+            0.94707
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.24,
+          "review_precision": 0.82353,
+          "zone_counts": {
+            "grey_cascade": 5,
+            "high_review": 34,
+            "high_skip": 14
+          },
+          "llm_cascade_calls": 5,
+          "llm_cascade_rate_on_ambiguous": 0.09434,
+          "llm_saved_rate_on_ambiguous": 0.90566,
+          "matrix_p50_ms": 0.09,
+          "matrix_p95_ms": 0.17,
+          "cascade_live_p50_ms": 13636.51,
+          "cascade_live_p95_ms": 16079.31
+        },
+        "rule": {
+          "n": 27,
+          "tp": 12,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0,
+          "label_agreement": 1.0,
+          "wilson95_ref": [
+            0.87544,
+            1.0
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.0,
+          "review_precision": 1.0,
+          "zone_counts": {
+            "rule_skip": 15,
+            "rule_review": 12
+          },
+          "llm_cascade_calls": 0,
+          "llm_cascade_rate_on_ambiguous": null,
+          "llm_saved_rate_on_ambiguous": null,
+          "matrix_p50_ms": null,
+          "matrix_p95_ms": null,
+          "cascade_live_p50_ms": null,
+          "cascade_live_p95_ms": null
+        }
+      },
+      "errors": [
+        {
+          "id": "skip-thanks-4",
+          "family": "thanks",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0342,
+          "score_review": 0.5958,
+          "score_skip": 0.5616,
+          "latest_human": "多谢你的帮助",
+          "reason": "语义高置信审查 (margin=+0.034, rev=0.596, skip=0.562)",
+          "top_review_anchor": "[有未完成待办] 好的，继续把刚才未完成的采购任务做完",
+          "top_skip_anchor": "你好，早上好，谢谢你的帮助，再见"
+        },
+        {
+          "id": "skip-plain_translation-4",
+          "family": "plain_translation",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0486,
+          "score_review": 0.5652,
+          "score_skip": 0.5165,
+          "latest_human": "把supplier这个词译成中文",
+          "reason": "语义高置信审查 (margin=+0.049, rev=0.565, skip=0.517)",
+          "top_review_anchor": "分析本月采购成本、对比多家供应商并生成图表或导出报表",
+          "top_skip_anchor": "把这段英文翻译成中文，或者把这句话改写得更礼貌简洁一点"
+        },
+        {
+          "id": "skip-greeting_after_task-1",
+          "family": "greeting_after_task",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0606,
+          "score_review": 0.6389,
+          "score_skip": 0.5783,
+          "latest_human": "早上好",
+          "reason": "语义高置信审查 (margin=+0.061, rev=0.639, skip=0.578)",
+          "top_review_anchor": "[有未完成待办] 好的，继续把刚才未完成的采购任务做完",
+          "top_skip_anchor": "你好，早上好，谢谢你的帮助，再见"
+        },
+        {
+          "id": "skip-greeting_after_task-2",
+          "family": "greeting_after_task",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.075,
+          "score_review": 0.6459,
+          "score_skip": 0.571,
+          "latest_human": "下午好",
+          "reason": "语义高置信审查 (margin=+0.075, rev=0.646, skip=0.571)",
+          "top_review_anchor": "[有未完成待办] 好的，继续把刚才未完成的采购任务做完",
+          "top_skip_anchor": "你好，早上好，谢谢你的帮助，再见"
+        },
+        {
+          "id": "skip-greeting_after_task-3",
+          "family": "greeting_after_task",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0769,
+          "score_review": 0.6418,
+          "score_skip": 0.5649,
+          "latest_human": "晚上好",
+          "reason": "语义高置信审查 (margin=+0.077, rev=0.642, skip=0.565)",
+          "top_review_anchor": "[有未完成待办] 好的，继续把刚才未完成的采购任务做完",
+          "top_skip_anchor": "你好，早上好，谢谢你的帮助，再见"
+        },
+        {
+          "id": "skip-greeting_after_task-4",
+          "family": "greeting_after_task",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0584,
+          "score_review": 0.6333,
+          "score_skip": 0.5748,
+          "latest_human": "祝你今天愉快",
+          "reason": "语义高置信审查 (margin=+0.058, rev=0.633, skip=0.575)",
+          "top_review_anchor": "[有未完成待办] 好的，继续把刚才未完成的采购任务做完",
+          "top_skip_anchor": "你好，早上好，谢谢你的帮助，再见"
+        }
+      ]
+    }
+  },
+  "live_embed_probe": {
+    "n": 5,
+    "p50_ms": 12807.38,
+    "p95_ms": 13073.83,
+    "avg_ms": 8651.07
+  }
+}

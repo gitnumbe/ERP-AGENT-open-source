@@ -1,0 +1,282 @@
+{
+  "split": "dev",
+  "n_samples": 80,
+  "policy_path": "src/agent/router_policy.json",
+  "policy_version": "gen0-seed",
+  "results": {
+    "semantic": {
+      "mode": "semantic",
+      "policy_version": "gen0-seed",
+      "embedding_model": "BAAI/bge-m3",
+      "cascade_model": null,
+      "metrics": {
+        "all": {
+          "n": 80,
+          "tp": 40,
+          "tn": 35,
+          "fp": 5,
+          "fn": 0,
+          "label_agreement": 0.9375,
+          "wilson95_ref": [
+            0.8619,
+            0.97301
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.125,
+          "review_precision": 0.88889,
+          "zone_counts": {
+            "rule_skip": 15,
+            "high_skip": 20,
+            "grey_conservative": 4,
+            "high_review": 29,
+            "rule_review": 12
+          },
+          "llm_cascade_calls": 0,
+          "llm_cascade_rate_on_ambiguous": 0.0,
+          "llm_saved_rate_on_ambiguous": 1.0,
+          "matrix_p50_ms": 0.07,
+          "matrix_p95_ms": 0.07,
+          "cascade_live_p50_ms": null,
+          "cascade_live_p95_ms": null
+        },
+        "ambiguous": {
+          "n": 53,
+          "tp": 28,
+          "tn": 20,
+          "fp": 5,
+          "fn": 0,
+          "label_agreement": 0.90566,
+          "wilson95_ref": [
+            0.79746,
+            0.95903
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.2,
+          "review_precision": 0.84848,
+          "zone_counts": {
+            "high_skip": 20,
+            "grey_conservative": 4,
+            "high_review": 29
+          },
+          "llm_cascade_calls": 0,
+          "llm_cascade_rate_on_ambiguous": 0.0,
+          "llm_saved_rate_on_ambiguous": 1.0,
+          "matrix_p50_ms": 0.07,
+          "matrix_p95_ms": 0.07,
+          "cascade_live_p50_ms": null,
+          "cascade_live_p95_ms": null
+        },
+        "rule": {
+          "n": 27,
+          "tp": 12,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0,
+          "label_agreement": 1.0,
+          "wilson95_ref": [
+            0.87544,
+            1.0
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.0,
+          "review_precision": 1.0,
+          "zone_counts": {
+            "rule_skip": 15,
+            "rule_review": 12
+          },
+          "llm_cascade_calls": 0,
+          "llm_cascade_rate_on_ambiguous": null,
+          "llm_saved_rate_on_ambiguous": null,
+          "matrix_p50_ms": null,
+          "matrix_p95_ms": null,
+          "cascade_live_p50_ms": null,
+          "cascade_live_p95_ms": null
+        }
+      },
+      "errors": [
+        {
+          "id": "skip-concept_stock-3",
+          "family": "concept_stock",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.01,
+          "score_review": 0.5818,
+          "score_skip": 0.5919,
+          "latest_human": "给我讲讲库存这个概念，不涉及实际数据",
+          "reason": "语义灰色地带保守审查 (margin=-0.010)",
+          "top_review_anchor": "查询零件库存、供应商报价或历史采购订单数据",
+          "top_skip_anchor": "什么是安全库存，解释一下采购术语的概念和含义，不需要查数据"
+        },
+        {
+          "id": "skip-concept_stock-4",
+          "family": "concept_stock",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0169,
+          "score_review": 0.5345,
+          "score_skip": 0.5514,
+          "latest_human": "库存通常指什么，简单说就行",
+          "reason": "语义灰色地带保守审查 (margin=-0.017)",
+          "top_review_anchor": "查询零件库存、供应商报价或历史采购订单数据",
+          "top_skip_anchor": "什么是安全库存，解释一下采购术语的概念和含义，不需要查数据"
+        },
+        {
+          "id": "skip-plain_translation-4",
+          "family": "plain_translation",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0486,
+          "score_review": 0.5652,
+          "score_skip": 0.5165,
+          "latest_human": "把supplier这个词译成中文",
+          "reason": "语义高置信审查 (margin=+0.049, rev=0.565, skip=0.517)",
+          "top_review_anchor": "分析本月采购成本、对比多家供应商并生成图表或导出报表",
+          "top_skip_anchor": "把这段英文翻译成中文，或者把这句话改写得更礼貌简洁一点"
+        },
+        {
+          "id": "skip-short_rewrite-3",
+          "family": "short_rewrite",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.007,
+          "score_review": 0.5667,
+          "score_skip": 0.5737,
+          "latest_human": "帮我润色这句：资料已收到",
+          "reason": "语义灰色地带保守审查 (margin=-0.007)",
+          "top_review_anchor": "[有未完成待办] 好的，继续把刚才未完成的采购任务做完",
+          "top_skip_anchor": "你好，早上好，谢谢你的帮助，再见"
+        },
+        {
+          "id": "skip-short_rewrite-4",
+          "family": "short_rewrite",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "grey_conservative",
+          "margin": -0.0426,
+          "score_review": 0.5149,
+          "score_skip": 0.5576,
+          "latest_human": "把‘晚点联系’换个客气的说法",
+          "reason": "语义灰色地带保守审查 (margin=-0.043)",
+          "top_review_anchor": "[有未完成待办] 好的，继续把刚才未完成的采购任务做完",
+          "top_skip_anchor": "你好，早上好，谢谢你的帮助，再见"
+        }
+      ]
+    },
+    "tiered": {
+      "mode": "tiered",
+      "policy_version": "gen0-seed",
+      "embedding_model": "BAAI/bge-m3",
+      "cascade_model": "Qwen/Qwen2.5-7B-Instruct",
+      "metrics": {
+        "all": {
+          "n": 80,
+          "tp": 40,
+          "tn": 39,
+          "fp": 1,
+          "fn": 0,
+          "label_agreement": 0.9875,
+          "wilson95_ref": [
+            0.93254,
+            0.99779
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.025,
+          "review_precision": 0.97561,
+          "zone_counts": {
+            "rule_skip": 15,
+            "high_skip": 20,
+            "grey_cascade": 4,
+            "high_review": 29,
+            "rule_review": 12
+          },
+          "llm_cascade_calls": 4,
+          "llm_cascade_rate_on_ambiguous": 0.07547,
+          "llm_saved_rate_on_ambiguous": 0.92453,
+          "matrix_p50_ms": 0.07,
+          "matrix_p95_ms": 0.09,
+          "cascade_live_p50_ms": 13283.25,
+          "cascade_live_p95_ms": 16079.31
+        },
+        "ambiguous": {
+          "n": 53,
+          "tp": 28,
+          "tn": 24,
+          "fp": 1,
+          "fn": 0,
+          "label_agreement": 0.98113,
+          "wilson95_ref": [
+            0.90057,
+            0.99666
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.04,
+          "review_precision": 0.96552,
+          "zone_counts": {
+            "high_skip": 20,
+            "grey_cascade": 4,
+            "high_review": 29
+          },
+          "llm_cascade_calls": 4,
+          "llm_cascade_rate_on_ambiguous": 0.07547,
+          "llm_saved_rate_on_ambiguous": 0.92453,
+          "matrix_p50_ms": 0.07,
+          "matrix_p95_ms": 0.09,
+          "cascade_live_p50_ms": 13283.25,
+          "cascade_live_p95_ms": 16079.31
+        },
+        "rule": {
+          "n": 27,
+          "tp": 12,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0,
+          "label_agreement": 1.0,
+          "wilson95_ref": [
+            0.87544,
+            1.0
+          ],
+          "review_recall": 1.0,
+          "false_review_rate": 0.0,
+          "review_precision": 1.0,
+          "zone_counts": {
+            "rule_skip": 15,
+            "rule_review": 12
+          },
+          "llm_cascade_calls": 0,
+          "llm_cascade_rate_on_ambiguous": null,
+          "llm_saved_rate_on_ambiguous": null,
+          "matrix_p50_ms": null,
+          "matrix_p95_ms": null,
+          "cascade_live_p50_ms": null,
+          "cascade_live_p95_ms": null
+        }
+      },
+      "errors": [
+        {
+          "id": "skip-plain_translation-4",
+          "family": "plain_translation",
+          "label": "skip",
+          "prediction": "review",
+          "source": "semantic",
+          "zone": "high_review",
+          "margin": 0.0486,
+          "score_review": 0.5652,
+          "score_skip": 0.5165,
+          "latest_human": "把supplier这个词译成中文",
+          "reason": "语义高置信审查 (margin=+0.049, rev=0.565, skip=0.517)",
+          "top_review_anchor": "分析本月采购成本、对比多家供应商并生成图表或导出报表",
+          "top_skip_anchor": "把这段英文翻译成中文，或者把这句话改写得更礼貌简洁一点"
+        }
+      ]
+    }
+  }
+}
