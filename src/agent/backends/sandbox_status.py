@@ -56,6 +56,10 @@ def note_state(detail: str = "使用 StateBackend，不在宿主机执行命令"
     _set("state", detail)
 
 
+def note_e2b(detail: str = "云端 E2B MicroVM 沙箱已就绪（独立内核隔离）") -> None:
+    _set("e2b", detail)
+
+
 def _set(mode: str, detail: str) -> None:
     with _LOCK:
         _note.mode = mode
@@ -142,6 +146,39 @@ def snapshot() -> dict:
             "seccomp": "not_applicable",
             "local_fallback": False,
             "detail": noted_detail or "使用 StateBackend，不在宿主机执行命令",
+        }
+    if noted_mode == "e2b":
+        return {
+            "status": "ok",
+            "mode": "e2b",
+            "seccomp": "microvm_kvm_isolation",
+            "local_fallback": False,
+            "detail": noted_detail or "云端 E2B MicroVM 沙箱已就绪（独立内核隔离）",
+        }
+    if mode == "e2b" and not noted_mode:
+        has_key = bool((os.getenv("E2B_API_KEY") or "").strip())
+        if has_key:
+            return {
+                "status": "ok",
+                "mode": "e2b",
+                "seccomp": "microvm_kvm_isolation",
+                "local_fallback": False,
+                "detail": "E2B_API_KEY 已配置，按需创建独立云端 MicroVM",
+            }
+        if allow_local:
+            return {
+                "status": "degraded",
+                "mode": "local_fallback",
+                "seccomp": "not_applicable",
+                "local_fallback": True,
+                "detail": "缺少 E2B_API_KEY；SANDBOX_ALLOW_LOCAL_FALLBACK=true",
+            }
+        return {
+            "status": "error",
+            "mode": "unavailable",
+            "seccomp": "not_applicable",
+            "local_fallback": False,
+            "detail": "缺少 E2B_API_KEY；已禁止回退到宿主机执行",
         }
     if noted_mode == "docker_basic":
         return {

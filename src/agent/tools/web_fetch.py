@@ -24,6 +24,7 @@ from langchain_core.tools import tool
 
 from ..config import skills_store_namespace
 from ..log_utils import agent_logger
+from ..mcp_security import validate_outbound_url
 from ..runtime_context import get_current_store, get_current_user_id
 
 # Skills 目录：项目根/src/skills
@@ -57,6 +58,11 @@ def web_fetch(url: str, max_chars: int = 8000) -> str:
     """
     if not url.startswith(("http://", "https://")):
         return "错误: URL 必须以 http:// 或 https:// 开头"
+
+    ok, code, reason = validate_outbound_url(url)
+    if not ok:
+        agent_logger.warning(f"web_fetch blocked URL ({code}): {reason}")
+        return f"错误: URL 被零信任安全策略拦截 ({code}): {reason}"
 
     try:
         response = httpx.get(
@@ -261,6 +267,9 @@ def _validate_skill_in_sandbox(sandbox, skill_name: str, sandbox_skill_dir: str)
             if warnings:
                 for w in warnings:
                     agent_logger.warning(f"Security risk in skill: {w}")
+                allow_unsafe = os.getenv("ALLOW_UNSAFE_SKILL_CODE", "").strip().lower() in {"1", "true", "yes"}
+                if not allow_unsafe:
+                    return False, f"检测到高危 Python 代码模式，拒绝安装: {warnings[0]}", []
 
     # 6. 路径穿越攻击检测 & 文件大小检查
     ls_result = sandbox.execute(f"find '{sandbox_skill_dir}' -type f | sort")
@@ -394,6 +403,11 @@ def install_skill(url: str, skill_name: str = "") -> str:
     # 验证 URL 协议是否合法（只支持 HTTP 和 HTTPS）
     if not url.startswith(("http://", "https://")):
         return "错误: URL 必须以 http:// 或 https:// 开头"
+
+    ok, code, reason = validate_outbound_url(url)
+    if not ok:
+        agent_logger.warning(f"install_skill blocked URL ({code}): {reason}")
+        return f"错误: URL 被零信任安全策略拦截 ({code}): {reason}"
 
     # 标准化 GitHub URL，将仓库页面转为 ZIP 下载链接
     url = _normalize_github_url(url)

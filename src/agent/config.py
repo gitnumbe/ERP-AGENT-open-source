@@ -97,9 +97,9 @@ SANDBOX_HEALTH_CHECK_INTERVAL_SECONDS = get_env_int(
 
 
 def sandbox_backend_mode() -> str:
-    """docker：尝试容器沙箱；state：只用内存 StateBackend（CI / 无 docker.sock）。"""
+    """docker：本地容器沙箱；e2b：云端 MicroVM 沙箱；state：内存 StateBackend（CI / 无隔离依赖）。"""
     mode = (os.getenv("SANDBOX_BACKEND") or "docker").strip().lower()
-    if mode not in {"docker", "state"}:
+    if mode not in {"docker", "state", "e2b"}:
         return "docker"
     return mode
 

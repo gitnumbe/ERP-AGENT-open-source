@@ -16,6 +16,7 @@ from langchain.agents.middleware import (
 )
 
 from .config import (
+    env_flag,
     get_llm,
     INTERRUPT_ON_TOOLS, skills_store_namespace,
     MAX_MODEL_CALLS, MAX_TOOL_CALLS,
@@ -347,6 +348,7 @@ def create_main_agent(
     # Harness 阶段状态机 + 评审器（真 Harness 架构核心）
     from .harness import HarnessPhaseMiddleware, load_harness_config
     from .middlewares.review_gate import ReviewExecutionGate, SafeRubricMiddleware
+    from .middlewares.zero_trust_guard import ZeroTrustGuardMiddleware
 
     # 读取 Harness DSL 配置中的评审迭代上限
     _harness_config = load_harness_config()
@@ -381,7 +383,13 @@ def create_main_agent(
         user_skills_restore_middleware.restore_now()
 
     middlewares = [
-        # 放在最外层：先改写不合法的订单调用并注入 approval_id，再进入 HITL。
+        # 最外层零信任守卫：注入扫描 + 默认拒绝 + SSRF/凭据外泄 + 污点态隔离
+        *(
+            [ZeroTrustGuardMiddleware()]
+            if env_flag("ZERO_TRUST_GUARD_ENABLED", True)
+            else []
+        ),
+        # 放在写审批前：先改写不合法的订单调用并注入 approval_id，再进入 HITL。
         WriteApprovalMiddleware(),
         # --- 自定义中间件（执行顺序 1→7）---
         SandboxHealthMiddleware(

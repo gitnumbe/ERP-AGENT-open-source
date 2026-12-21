@@ -6,12 +6,21 @@ CI 和 compose 默认可以设置 SANDBOX_BACKEND=state，完全不接触 Docker
 from __future__ import annotations
 
 from .sandbox_status import (
+    note_e2b,
     note_local_fallback,
     note_state,
     note_unavailable,
 )
 from ..config import sandbox_allow_local_fallback, sandbox_backend_mode
 from ..log_utils import agent_logger
+
+
+def _try_e2b_backend(user_id: str):
+    from .e2b_sandbox import e2b_sandbox_manager
+    from .sandbox_proxy import SandboxBackendProxy
+
+    raw_sandbox = e2b_sandbox_manager.get_sandbox(user_id)
+    return SandboxBackendProxy(raw_sandbox), e2b_sandbox_manager
 
 
 def _try_docker_backend(user_id: str):
@@ -52,12 +61,26 @@ def select_execution_backend(user_id: str):
 
     managed 为 True 时，调用方还要做项目文件引导；引导失败也应走 fallback_backend。
     """
-    if sandbox_backend_mode() == "state":
+    mode = sandbox_backend_mode()
+    if mode == "state":
         from deepagents.backends import StateBackend
 
         note_state()
         agent_logger.info("SANDBOX_BACKEND=state; code execution stays off the host")
         return StateBackend(), False, None
+
+    if mode == "e2b":
+        try:
+            proxy, manager = _try_e2b_backend(user_id)
+            note_e2b(f"E2B MicroVM ready for {user_id}: {proxy.container_name}")
+            agent_logger.info(
+                "Using managed E2B MicroVM sandbox for %s: %s",
+                user_id,
+                proxy.container_name,
+            )
+            return proxy, True, manager
+        except Exception as exc:
+            return fallback_backend(exc), False, None
 
     try:
         proxy, manager = _try_docker_backend(user_id)

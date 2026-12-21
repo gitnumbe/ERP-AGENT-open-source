@@ -49,7 +49,20 @@ ORDER_TOOL_PATTERNS = [
 ]
 
 # 名字里出现这些片段的 MCP 工具，如果没进 WRITE_TOOLS，启动自检会告警或拒绝启动。
-WRITE_NAME_MARKERS = ("create", "update", "inbound", "outbound", "status")
+WRITE_NAME_MARKERS = (
+    "create",
+    "update",
+    "delete",
+    "remove",
+    "drop",
+    "purge",
+    "cancel",
+    "void",
+    "destroy",
+    "inbound",
+    "outbound",
+    "status",
+)
 
 RISK_LABELS = {
     "high": "高风险",
@@ -164,6 +177,28 @@ def enforce_write_tool_coverage(
         raise WriteToolAuditError(missing)
     (logger or agent_logger).warning(message)
     return missing
+
+
+def enforce_zero_trust_tool_policy(
+    tools: Iterable[BaseTool],
+    *,
+    strict: bool | None = None,
+    logger=None,
+) -> list:
+    """零信任 ToolAnnotations + Default-Deny 启动审计。"""
+    from .mcp_security import ZeroTrustToolPolicy
+
+    if strict is None:
+        flag = os.getenv("ZERO_TRUST_TOOL_AUDIT_STRICT", "1").strip().lower()
+        strict = flag not in {"0", "false", "no", "warn"}
+    policy = ZeroTrustToolPolicy()
+    denied = policy.enforce_startup_policy(list(tools), strict=strict)
+    if denied:
+        (logger or agent_logger).warning(
+            "零信任工具策略告警（非严格模式放行观测）: "
+            + ", ".join(f"{v.tool_name}({v.violation_code})" for v in denied)
+        )
+    return denied
 
 
 def classify_tools(all_tools: List[BaseTool]) -> dict:
