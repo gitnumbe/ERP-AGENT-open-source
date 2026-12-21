@@ -19,6 +19,7 @@ from .api.chat import router as chat_router
 from .api.history import router as history_router
 from .api.knowledge import router as knowledge_router
 from .api.branches import router as branches_router
+from .demo_guard import DemoProtectionMiddleware
 from .web_config import close_mongo_client
 from ..agent.log_utils import web_logger
 from ..agent.backends.sandbox_manager import sandbox_manager
@@ -94,6 +95,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+# 公网演示防刷（默认关闭，通过 DEMO_ACCESS_TOKEN / DEMO_RATE_LIMIT_RPM 开启）
+app.add_middleware(DemoProtectionMiddleware)
 
 # 注册路由
 app.include_router(chat_router)

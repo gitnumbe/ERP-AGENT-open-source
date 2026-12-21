@@ -458,9 +458,31 @@ class MultiProviderLLMGateway:
                 )
             )
 
+        default_compat_base = get_env("RAG_EMBEDDING_API_BASE", get_env("EMBEDDING_API_BASE", ""))
+        default_compat_key = get_env("RAG_EMBEDDING_API_KEY", get_env("EMBEDDING_API_KEY", ""))
+
+        primary_provider = get_env("LLM_PROVIDER", "deepseek").strip().lower()
+        if primary_provider == "openai_compat" and not ds_key:
+            compat_model = get_env("LLM_MODEL", "Qwen/Qwen2.5-7B-Instruct")
+            compat_base = get_env("LLM_BASE_URL", default_compat_base)
+            compat_key = get_env("LLM_API_KEY", get_env("OPENAI_API_KEY", default_compat_key))
+            if compat_model and compat_base and compat_key:
+                endpoints.append(
+                    ProviderEndpoint(
+                        name="openai-compat-primary",
+                        provider="openai_compat",
+                        model=compat_model,
+                        base_url=compat_base,
+                        api_key=compat_key,
+                        tier="any",
+                        priority=10,
+                        max_retries=0,
+                    )
+                )
+
         fast_model = get_env("LLM_FAST_MODEL", "")
-        fast_base = get_env("LLM_FAST_BASE_URL", get_env("EMBEDDING_API_BASE", ""))
-        fast_key = get_env("LLM_FAST_API_KEY", get_env("EMBEDDING_API_KEY", ""))
+        fast_base = get_env("LLM_FAST_BASE_URL", default_compat_base)
+        fast_key = get_env("LLM_FAST_API_KEY", default_compat_key)
         if fast_model and fast_base and fast_key:
             endpoints.append(
                 ProviderEndpoint(
@@ -478,9 +500,9 @@ class MultiProviderLLMGateway:
         fb_model = get_env("LLM_FALLBACK_MODEL", "")
         fb_base = get_env(
             "LLM_FALLBACK_BASE_URL",
-            get_env("LLM_FALLBACK_API_BASE", get_env("EMBEDDING_API_BASE", "")),
+            get_env("LLM_FALLBACK_API_BASE", default_compat_base),
         )
-        fb_key = get_env("LLM_FALLBACK_API_KEY", get_env("EMBEDDING_API_KEY", ""))
+        fb_key = get_env("LLM_FALLBACK_API_KEY", default_compat_key)
         if fb_model and fb_base and fb_key:
             endpoints.append(
                 ProviderEndpoint(

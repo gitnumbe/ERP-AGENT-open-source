@@ -8,6 +8,7 @@ from .env_utils import get_env, get_env_int
 from .mcp_tools_bean import build_interrupt_on
 
 # ============ LLM 配置 ============
+LLM_PROVIDER = get_env("LLM_PROVIDER", "deepseek").strip().lower()
 LLM_MODEL = get_env("LLM_MODEL", "deepseek-flash")
 LLM_BASE_URL = get_env("LLM_BASE_URL", "https://api.deepseek.com")
 LLM_API_KEY = get_env("DEEPSEEK_API_KEY", "")
@@ -51,6 +52,30 @@ def get_llm(*, thinking: bool = True, timeout: float | None = None,
     """
     if env_flag("LLM_GATEWAY_ENABLED", False):
         return get_tiered_llm(tier="reasoning" if thinking else "fast")
+    provider = get_env("LLM_PROVIDER", LLM_PROVIDER).strip().lower()
+    if provider == "openai_compat":
+        from langchain_openai import ChatOpenAI
+
+        compat_kwargs = {
+            "model": get_env("LLM_MODEL", "Qwen/Qwen2.5-7B-Instruct"),
+            "base_url": get_env(
+                "LLM_BASE_URL",
+                get_env("RAG_EMBEDDING_API_BASE", get_env("EMBEDDING_API_BASE", "")),
+            ),
+            "api_key": get_env(
+                "LLM_API_KEY",
+                get_env(
+                    "OPENAI_API_KEY",
+                    get_env("RAG_EMBEDDING_API_KEY", get_env("EMBEDDING_API_KEY", "")),
+                ),
+            ),
+            "temperature": LLM_TEMPERATURE,
+            "max_tokens": max_tokens,
+            "max_retries": max_retries,
+        }
+        if timeout is not None:
+            compat_kwargs["timeout"] = timeout
+        return ChatOpenAI(**compat_kwargs)
     common_kwargs = {
         "model": LLM_MODEL,
         "base_url": LLM_BASE_URL,

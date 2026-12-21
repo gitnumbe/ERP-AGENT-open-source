@@ -215,6 +215,22 @@ class LLMGatewayTests(unittest.TestCase):
             self.assertIsInstance(wrapped_reason, GatewayModelClient)
             self.assertEqual(wrapped_reason.tier, "reasoning")
 
+    def test_config_get_llm_supports_openai_compat_provider(self):
+        with patch.dict(
+            "os.environ",
+            {
+                "LLM_GATEWAY_ENABLED": "false",
+                "LLM_PROVIDER": "openai_compat",
+                "LLM_MODEL": "Qwen/Qwen2.5-7B-Instruct",
+                "LLM_BASE_URL": "https://api.siliconflow.cn/v1",
+                "LLM_API_KEY": "sk-dummy-compat",
+                "DEEPSEEK_API_KEY": "",
+            },
+        ):
+            model = agent_config.get_llm(thinking=True)
+            self.assertEqual(type(model).__name__, "ChatOpenAI")
+            self.assertEqual(model.model_name, "Qwen/Qwen2.5-7B-Instruct")
+
 
 if __name__ == "__main__":
     unittest.main()
