@@ -9,7 +9,7 @@ import {
   KnowledgeUploadResponse,
 } from "./types";
 
-const BASE_URL = "http://localhost:8000/api";
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "/api";
 
 // ===== 对话 API =====
 export async function streamChat(
