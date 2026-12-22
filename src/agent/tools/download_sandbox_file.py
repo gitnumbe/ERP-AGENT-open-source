@@ -107,7 +107,7 @@ def download_sandbox_file(remote_path: str, filename: str = "") -> str:
 
             docker_client.close()
 
-            download_url = f"http://localhost:8000/api/download/{filename}"
+            download_url = f"/api/download/{filename}"
             agent_logger.info(
                 f"File downloaded from sandbox: {remote_path} -> {target} ({len(content)} bytes)"
             )
@@ -135,7 +135,7 @@ def download_sandbox_file(remote_path: str, filename: str = "") -> str:
         import shutil
         shutil.copy2(source, target)
 
-        download_url = f"http://localhost:8000/api/download/{filename}"
+        download_url = f"/api/download/{filename}"
         agent_logger.info(f"File downloaded (local fallback): {source} -> {target}")
         return (
             f"✅ 文件已下载!\n"
