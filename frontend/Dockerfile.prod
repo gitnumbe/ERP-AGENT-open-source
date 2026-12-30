@@ -4,12 +4,20 @@ ARG NPM_REGISTRY=https://registry.npmmirror.com
 ARG INTERNAL_API_ORIGIN=http://backend:8000
 
 ENV NEXT_TELEMETRY_DISABLED=1 \
-    INTERNAL_API_ORIGIN=${INTERNAL_API_ORIGIN}
+    INTERNAL_API_ORIGIN=${INTERNAL_API_ORIGIN} \
+    NPM_CONFIG_AUDIT=false \
+    NPM_CONFIG_FUND=false \
+    NPM_CONFIG_FETCH_RETRIES=5 \
+    NPM_CONFIG_FETCH_RETRY_MINTIMEOUT=10000 \
+    NPM_CONFIG_FETCH_RETRY_MAXTIMEOUT=120000 \
+    NPM_CONFIG_MAXSOCKETS=50
 
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm config set registry ${NPM_REGISTRY} && npm ci
+RUN --mount=type=cache,id=frontend-npm,target=/root/.npm \
+    npm config set registry ${NPM_REGISTRY} && \
+    npm ci --prefer-offline --no-audit --no-fund
 
 COPY . .
 RUN npm run build
