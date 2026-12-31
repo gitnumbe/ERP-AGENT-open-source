@@ -27,6 +27,7 @@ services:
     environment:
       MOCK_ERP_HOST: 0.0.0.0
       MOCK_ERP_PORT: "8081"
+      MOCK_ERP_DEMO_SEED: "true"
     command: ["python", "-m", "deploy.mock_erp"]
     healthcheck:
       test:

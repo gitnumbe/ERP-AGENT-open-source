@@ -111,15 +111,26 @@ DOWNLOAD_DIR.mkdir(exist_ok=True)
 
 @app.get("/api/download/{filename}")
 async def download_file(filename: str):
-    """提供生成文件（图表PNG等）的HTTP下载"""
+    """提供生成文件（图表PNG、报告MD等）的HTTP访问（图片内联渲染，防路径穿越）"""
+    import mimetypes
+    from fastapi import HTTPException
+
+    if Path(filename).name != filename or ".." in filename:
+        raise HTTPException(status_code=400, detail="非法文件名")
     file_path = DOWNLOAD_DIR / filename
     if not file_path.exists() or not file_path.is_file():
-        from fastapi import HTTPException
         raise HTTPException(status_code=404, detail=f"文件不存在: {filename}")
+    suffix = file_path.suffix.lower()
+    if suffix == ".md":
+        media_type = "text/markdown; charset=utf-8"
+    else:
+        media_type = mimetypes.guess_type(filename)[0] or "application/octet-stream"
+    if media_type.startswith("image/"):
+        return FileResponse(path=str(file_path), media_type=media_type)
     return FileResponse(
         path=str(file_path),
         filename=filename,
-        media_type="application/octet-stream",
+        media_type=media_type,
     )
 
 

@@ -12,18 +12,19 @@ import { ChatMessage } from "@/lib/types";
 export default function Home() {
   const chat = useChat();
   const history = useHistory();
+  const { refresh: refreshHistory } = history;
   const wasStreaming = useRef(false);
   const [kbOpen, setKbOpen] = useState(false);
 
-  // 聊天结束后自动刷新历史列表
+  // 聊天结束后自动刷新历史列表（仅触发一次，避免 history 对象引用变化导致死循环）
   useEffect(() => {
     if (wasStreaming.current && !chat.streaming) {
-      // 延迟 500ms 等待后端保存完成
-      const timer = setTimeout(() => history.refresh(), 500);
+      wasStreaming.current = false;
+      const timer = setTimeout(() => refreshHistory(), 500);
       return () => clearTimeout(timer);
     }
     wasStreaming.current = chat.streaming;
-  }, [chat.streaming, history]);
+  }, [chat.streaming, refreshHistory]);
 
   const handleSelectThread = useCallback(
     async (threadId: string) => {
@@ -94,6 +95,9 @@ export default function Home() {
         pendingQueue={chat.pendingQueue}
         phase={chat.phase}
         phaseLabel={chat.phaseLabel}
+        visitedPhases={chat.visitedPhases}
+        activeToolName={chat.activeToolName}
+        error={chat.error}
         onSend={chat.sendMessage}
         onSupplement={handleSupplement}
         onResume={handleResume}

@@ -56,7 +56,26 @@ export default function MessageBubble({
           </div>
         ) : (
           <div className="text-sm markdown-body">
-            <ReactMarkdown>{message.content}</ReactMarkdown>
+            <ReactMarkdown
+              components={{
+                img: ({ src, alt }) => (
+                  <a
+                    href={typeof src === "string" ? src : undefined}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block my-2"
+                  >
+                    <img
+                      src={typeof src === "string" ? src : undefined}
+                      alt={alt || "生成图表"}
+                      className="max-w-full rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow"
+                    />
+                  </a>
+                ),
+              }}
+            >
+              {message.content}
+            </ReactMarkdown>
           </div>
         )}
 

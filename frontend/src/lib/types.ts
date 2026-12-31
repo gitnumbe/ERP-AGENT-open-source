@@ -57,8 +57,13 @@ export interface SSETodoUpdateEvent {
 
 export interface SSEPhaseEvent {
   type: "phase";
-  phase: "thinking" | "planning" | "executing" | "reviewing" | "done";
+  phase: "thinking" | "planning" | "executing" | "reviewing" | "result" | "done";
   label: string;
+}
+
+export interface SSEErrorEvent {
+  type: "error";
+  message: string;
 }
 
 export type SSEEvent =
@@ -71,7 +76,8 @@ export type SSEEvent =
   | SSEDoneEvent
   | SSEThinkingEvent
   | SSETodoUpdateEvent
-  | SSEPhaseEvent;
+  | SSEPhaseEvent
+  | SSEErrorEvent;
 
 // ===== 中断数据 =====
 export interface InterruptData {

@@ -38,7 +38,8 @@ _JSON_INSTRUCTION = """## 输出格式（必须严格遵守）
   ]
 }
 规则：result 三选一；criteria 必须覆盖 rubric 的每一条，顺序一致；
-passed 为 false 时必须给出 gap，passed 为 true 时不要给 gap。"""
+passed 为 false 时必须给出 gap，passed 为 true 时不要给 gap。
+请保持内部思考极度简短，直接输出上述 JSON 对象，避免耗尽输出长度。"""
 
 _FENCE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
 

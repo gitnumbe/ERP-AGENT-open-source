@@ -61,6 +61,11 @@ def get_llm(*, thinking: bool = True, timeout: float | None = None,
             "LLM_BASE_URL",
             get_env("RAG_EMBEDDING_API_BASE", get_env("EMBEDDING_API_BASE", "")),
         )
+        effective_max_tokens = (
+            max(max_tokens, 8192)
+            if "opencode.ai" in (base_url or "").lower() and max_tokens <= 4096
+            else max_tokens
+        )
         compat_kwargs = {
             "model": get_env("LLM_MODEL", "Qwen/Qwen2.5-7B-Instruct"),
             "base_url": base_url,
@@ -72,7 +77,7 @@ def get_llm(*, thinking: bool = True, timeout: float | None = None,
                 ),
             ),
             "temperature": LLM_TEMPERATURE,
-            "max_tokens": max_tokens,
+            "max_tokens": effective_max_tokens,
             "max_retries": max_retries,
         }
         default_headers = build_compat_default_headers(base_url)
