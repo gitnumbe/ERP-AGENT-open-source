@@ -81,9 +81,10 @@ services:
     restart: unless-stopped
     environment:
       LLM_PROVIDER: ${LLM_PROVIDER:-openai_compat}
-      LLM_MODEL: ${LLM_MODEL:-Qwen/Qwen2.5-7B-Instruct}
-      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.siliconflow.cn/v1}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-v4.1-flash}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://opencode.ai/inference/go/openai/v1}
       LLM_API_KEY: ${LLM_API_KEY:-}
+      OPENCODE_SESSION_ID: ${OPENCODE_SESSION_ID:-erp-agent-prod}
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
       LLM_GATEWAY_ENABLED: ${LLM_GATEWAY_ENABLED:-false}
       LLM_FALLBACK_MODEL: ${LLM_FALLBACK_MODEL:-}

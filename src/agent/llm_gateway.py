@@ -148,6 +148,15 @@ class AllProvidersUnavailableError(RuntimeError):
         super().__init__(f"All LLM providers unavailable: [{summary}]")
 
 
+def build_compat_default_headers(base_url: str) -> Dict[str, str]:
+    """为需要额外会话头的 OpenAI 兼容网关（如 OpenCode Go）注入默认请求头。"""
+    normalized = (base_url or "").strip().lower()
+    if "opencode.ai" in normalized:
+        session_id = get_env("OPENCODE_SESSION_ID", "erp-agent-default").strip() or "erp-agent-default"
+        return {"x-opencode-session": session_id}
+    return {}
+
+
 def build_langchain_model(endpoint: ProviderEndpoint) -> Any:
     """按 provider 类型惰性构造对应 LangChain ChatModel（不打印任何密钥）。"""
     common: Dict[str, Any] = {
@@ -179,6 +188,12 @@ def build_langchain_model(endpoint: ProviderEndpoint) -> Any:
     if endpoint.provider == "openai_compat":
         from langchain_openai import ChatOpenAI
 
+        extra_headers = build_compat_default_headers(endpoint.base_url)
+        if extra_headers:
+            merged_headers = dict(common.get("default_headers") or {})
+            for hk, hv in extra_headers.items():
+                merged_headers.setdefault(hk, hv)
+            common["default_headers"] = merged_headers
         return ChatOpenAI(
             **common,
             temperature=endpoint.temperature,

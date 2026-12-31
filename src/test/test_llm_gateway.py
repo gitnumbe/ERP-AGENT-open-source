@@ -230,6 +230,56 @@ class LLMGatewayTests(unittest.TestCase):
             model = agent_config.get_llm(thinking=True)
             self.assertEqual(type(model).__name__, "ChatOpenAI")
             self.assertEqual(model.model_name, "Qwen/Qwen2.5-7B-Instruct")
+            self.assertFalse(getattr(model, "default_headers", None))
+
+    def test_opencode_go_session_header_injected(self):
+        from src.agent.llm_gateway import build_compat_default_headers, build_langchain_model
+        from src.agent.semantic_router import OpenAICompatCascadeLLM
+
+        with patch.dict("os.environ", {"OPENCODE_SESSION_ID": "erp-test-session"}):
+            self.assertEqual(
+                build_compat_default_headers("https://opencode.ai/inference/go/openai/v1"),
+                {"x-opencode-session": "erp-test-session"},
+            )
+            self.assertEqual(
+                build_compat_default_headers("https://api.siliconflow.cn/v1"),
+                {},
+            )
+
+            with patch.dict(
+                "os.environ",
+                {
+                    "LLM_GATEWAY_ENABLED": "false",
+                    "LLM_PROVIDER": "openai_compat",
+                    "LLM_MODEL": "deepseek-v4.1-flash",
+                    "LLM_BASE_URL": "https://opencode.ai/inference/go/openai/v1",
+                    "LLM_API_KEY": "oc_sk_dummy",
+                    "DEEPSEEK_API_KEY": "",
+                },
+            ):
+                model = agent_config.get_llm(thinking=True)
+                self.assertEqual(model.default_headers, {"x-opencode-session": "erp-test-session"})
+
+            ep = ProviderEndpoint(
+                name="opencode-primary",
+                provider="openai_compat",
+                model="deepseek-v4.1-flash",
+                base_url="https://opencode.ai/inference/go/openai/v1",
+                api_key="oc_sk_dummy",
+                extra_kwargs={"default_headers": {"X-Custom": "1"}},
+            )
+            gw_model = build_langchain_model(ep)
+            self.assertEqual(
+                gw_model.default_headers,
+                {"X-Custom": "1", "x-opencode-session": "erp-test-session"},
+            )
+
+            cascade = OpenAICompatCascadeLLM(
+                base_url="https://opencode.ai/inference/go/openai/v1",
+                api_key="oc_sk_dummy",
+                model_name="deepseek-v4.1-flash",
+            )
+            self.assertEqual(cascade._headers()["x-opencode-session"], "erp-test-session")
 
 
 if __name__ == "__main__":

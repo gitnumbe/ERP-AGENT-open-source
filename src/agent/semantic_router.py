@@ -219,13 +219,20 @@ class OpenAICompatCascadeLLM:
             data["reason"] = "级联轻量模型路由判定"
         return ReviewRoute.model_validate(data)
 
-    def invoke_state(self, state_payload: dict[str, Any]) -> ReviewRoute:
-        import httpx
+    def _headers(self) -> dict[str, str]:
+        from .llm_gateway import build_compat_default_headers
 
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",
         }
+        headers.update(build_compat_default_headers(self.base_url))
+        return headers
+
+    def invoke_state(self, state_payload: dict[str, Any]) -> ReviewRoute:
+        import httpx
+
+        headers = self._headers()
         last_exc: Optional[Exception] = None
         for attempt in range(3):
             try:
@@ -253,10 +260,7 @@ class OpenAICompatCascadeLLM:
     async def ainvoke_state(self, state_payload: dict[str, Any]) -> ReviewRoute:
         import httpx
 
-        headers = {
-            "Authorization": f"Bearer {self.api_key}",
-            "Content-Type": "application/json",
-        }
+        headers = self._headers()
         last_exc: Optional[Exception] = None
         for attempt in range(3):
             try:

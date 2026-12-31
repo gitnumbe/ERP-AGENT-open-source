@@ -55,13 +55,15 @@ def get_llm(*, thinking: bool = True, timeout: float | None = None,
     provider = get_env("LLM_PROVIDER", LLM_PROVIDER).strip().lower()
     if provider == "openai_compat":
         from langchain_openai import ChatOpenAI
+        from .llm_gateway import build_compat_default_headers
 
+        base_url = get_env(
+            "LLM_BASE_URL",
+            get_env("RAG_EMBEDDING_API_BASE", get_env("EMBEDDING_API_BASE", "")),
+        )
         compat_kwargs = {
             "model": get_env("LLM_MODEL", "Qwen/Qwen2.5-7B-Instruct"),
-            "base_url": get_env(
-                "LLM_BASE_URL",
-                get_env("RAG_EMBEDDING_API_BASE", get_env("EMBEDDING_API_BASE", "")),
-            ),
+            "base_url": base_url,
             "api_key": get_env(
                 "LLM_API_KEY",
                 get_env(
@@ -73,6 +75,9 @@ def get_llm(*, thinking: bool = True, timeout: float | None = None,
             "max_tokens": max_tokens,
             "max_retries": max_retries,
         }
+        default_headers = build_compat_default_headers(base_url)
+        if default_headers:
+            compat_kwargs["default_headers"] = default_headers
         if timeout is not None:
             compat_kwargs["timeout"] = timeout
         return ChatOpenAI(**compat_kwargs)
